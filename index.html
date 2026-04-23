@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>영단어 1001-1500 암기</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0f4f8;--card-bg:#ffffff;--card-border:#dde3ec;
+  --accent:#4f46e5;--accent2:#0284c7;
+  --green:#16a34a;--red:#dc2626;--text:#1e293b;--muted:#64748b;
+}
+body{font-family:'Source Sans 3','Segoe UI',Arial,sans-serif;background:var(--bg);min-height:100vh;color:var(--text);overflow-x:hidden}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse 60% 50% at 10% 10%,rgba(79,70,229,0.07) 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 90% 90%,rgba(2,132,199,0.06) 0%,transparent 60%);pointer-events:none;z-index:0}
+#app{position:relative;z-index:1}
+.start-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 24px;text-align:center}
+.start-logo{font-size:72px;line-height:1;margin-bottom:6px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.start-title{font-size:28px;font-weight:700;color:var(--text);margin-bottom:6px}
+.start-sub{font-size:15px;color:var(--muted);margin-bottom:36px}
+.start-sub b{color:var(--accent)}
+.info-box{background:#fff;border:1px solid var(--card-border);border-radius:20px;padding:24px 28px;margin-bottom:32px;text-align:left;width:100%;max-width:440px;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+.info-title{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:16px}
+.info-row{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;font-size:14px;color:#334155;line-height:1.5}
+.info-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.start-btn{background:var(--accent);border:none;border-radius:16px;padding:16px 52px;font-size:18px;font-weight:700;color:white;cursor:pointer;box-shadow:0 4px 16px rgba(79,70,229,0.3);transition:transform .15s,box-shadow .15s}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(79,70,229,0.4)}
+.main{display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:0 16px 40px}
+.header{width:100%;max-width:620px;padding:18px 4px 12px;display:flex;align-items:center;justify-content:space-between}
+.stats{display:flex;gap:20px}
+.stat{text-align:center}
+.stat-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;font-weight:700;margin-bottom:2px}
+.stat-val{font-size:24px;font-weight:700}
+.wrong-btn{border-radius:12px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;border:1px solid rgba(220,38,38,0.3);background:rgba(220,38,38,0.07);color:var(--red)}
+.wrong-btn:hover{background:rgba(220,38,38,0.14)}
+.wrong-btn.empty{border-color:var(--card-border);background:#f8fafc;color:var(--muted)}
+.prog-wrap{width:100%;max-width:620px;margin-bottom:18px;padding:0 4px}
+.prog-bg{background:#dde3ec;border-radius:99px;height:4px}
+.prog-fill{background:linear-gradient(90deg,var(--accent),var(--accent2));height:100%;border-radius:99px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.prog-txt{font-size:11px;color:var(--muted);text-align:right;margin-top:5px}
+.card-area{width:100%;max-width:580px;display:flex;flex-direction:column;align-items:center}
+.badges{display:flex;gap:8px;margin-bottom:14px;min-height:28px;align-items:center}
+.badge{border-radius:7px;padding:4px 12px;font-size:11px;font-weight:700;letter-spacing:.3px}
+.badge-pos{background:#ede9fe;border:1px solid #c4b5fd;color:#5b21b6}
+.badge-hard{background:#fee2e2;border:1px solid #fca5a5;color:#b91c1c}
+.badge-new{background:#dcfce7;border:1px solid #86efac;color:#15803d}
+.card-front{width:100%;min-height:280px;border-radius:24px;background:#fff;border:1px solid var(--card-border);display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;padding:40px 32px;box-shadow:0 4px 20px rgba(0,0,0,0.08);transition:box-shadow .2s,transform .15s}
+.card-front:hover{box-shadow:0 8px 32px rgba(79,70,229,0.12);transform:translateY(-2px)}
+.dir-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.5px;margin-bottom:16px;text-transform:uppercase}
+.card-word{font-size:48px;font-weight:700;color:var(--text);text-align:center;letter-spacing:0;line-height:1.15}
+.card-word.medium{font-size:36px}
+.card-word.long{font-size:26px}
+.card-hint{color:var(--muted);font-size:13px;margin-top:14px}
+.card-hint kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:4px;padding:1px 6px;font-family:monospace;font-size:11px;margin:0 2px}
+.card-back{width:100%;border-radius:24px;background:#fff;padding:30px 28px;box-shadow:0 4px 20px rgba(0,0,0,0.08);border:1px solid var(--card-border)}
+.back-dir{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.back-word{font-size:28px;font-weight:700;color:#0f172a;margin-bottom:8px}
+.back-meaning{display:inline-block;background:var(--accent);color:white;border-radius:10px;padding:8px 18px;font-size:18px;font-weight:700;margin-bottom:20px}
+.syn-ant{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.sa-box{border-radius:12px;padding:12px 16px}
+.sa-box.syn{background:#f0fdf4;border:1px solid #bbf7d0}
+.sa-box.ant{background:#fff1f2;border:1px solid #fecdd3}
+.sa-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}
+.sa-lbl.syn{color:#16a34a}
+.sa-lbl.ant{color:#dc2626}
+.sa-val{font-size:15px;font-weight:700}
+.sa-val.syn{color:#15803d}
+.sa-val.ant{color:#b91c1c}
+.ex-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px}
+.ex-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#475569;margin-bottom:6px}
+.ex-en{font-size:14px;font-style:italic;color:#1e293b;font-weight:600;margin-bottom:4px;line-height:1.5}
+.ex-kr{font-size:13px;color:#64748b;line-height:1.5}
+.flip-btn{margin-top:18px;background:var(--accent);border:none;border-radius:14px;padding:14px 44px;font-size:16px;font-weight:700;color:white;cursor:pointer;box-shadow:0 4px 14px rgba(79,70,229,0.3);transition:transform .15s,box-shadow .15s}
+.flip-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(79,70,229,0.4)}
+.btn-row{display:flex;gap:14px;margin-top:16px;width:100%}
+.ans-btn{flex:1;border-radius:14px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s;border:2px solid}
+.btn-no{background:#fff1f2;border-color:#fca5a5;color:#dc2626}
+.btn-no:hover{background:#fee2e2;transform:scale(1.02)}
+.btn-yes{background:#f0fdf4;border-color:#86efac;color:#16a34a}
+.btn-yes:hover{background:#dcfce7;transform:scale(1.02)}
+.kbd-hint{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.kbd-hint span{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:4px;padding:1px 7px;font-family:monospace;margin:0 2px;color:#475569}
+.panel{position:fixed;right:0;top:0;bottom:0;width:310px;background:#fff;border-left:1px solid var(--card-border);box-shadow:-4px 0 20px rgba(0,0,0,0.08);padding:24px 18px;overflow-y:auto;z-index:100;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.panel.open{transform:translateX(0)}
+.panel-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.panel-title{font-size:16px;font-weight:700;color:var(--text)}
+.panel-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:24px;line-height:1}
+.w-item{background:#fff8f8;border:1px solid #fecdd3;border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.w-word{font-weight:700;font-size:14px;color:var(--text)}
+.w-meaning{font-size:12px;color:var(--muted);margin-top:2px}
+.w-weight{font-size:11px;color:var(--red);font-weight:700;margin-top:4px}
+.empty-msg{color:var(--muted);font-size:14px;text-align:center;margin-top:40px;line-height:1.8}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const WORDS = [
+{id:1001,word:"reform",meaning:"[동/명] 개혁하다, 개혁",pos:"v/n",syn:"change",ant:"maintain",ex:"The government proposed major education reforms.",exKr:"정부는 주요 교육 개혁을 제안했다."},
+{id:1002,word:"deal",meaning:"[동/명] 다루다, 거래",pos:"v/n",syn:"handle",ant:"ignore",ex:"She made a great deal with the supplier.",exKr:"그녀는 공급업체와 훌륭한 거래를 했다."},
+{id:1003,word:"recruit",meaning:"[동/명] 모집하다, 신병",pos:"v/n",syn:"hire",ant:"dismiss",ex:"The company is recruiting experienced engineers.",exKr:"회사는 경험 있는 엔지니어를 모집하고 있다."},
+{id:1004,word:"maintain",meaning:"[동] 유지하다",pos:"v",syn:"keep",ant:"abandon",ex:"It is important to maintain a healthy lifestyle.",exKr:"건강한 생활 방식을 유지하는 것이 중요하다."},
+{id:1005,word:"workshop",meaning:"[명] 작업장, 워크숍",pos:"n",syn:"seminar",ant:"—",ex:"She attended a writing workshop last weekend.",exKr:"그녀는 지난 주말에 글쓰기 워크숍에 참석했다."},
+{id:1006,word:"patient",meaning:"[명] 환자",pos:"n",syn:"sufferer",ant:"doctor",ex:"The patient recovered quickly after surgery.",exKr:"환자는 수술 후 빠르게 회복했다."},
+{id:1007,word:"convention",meaning:"[명] 총회, 관습",pos:"n",syn:"custom",ant:"—",ex:"The annual convention brings together thousands of members.",exKr:"연례 총회는 수천 명의 회원들을 한자리에 모은다."},
+{id:1008,word:"devastate",meaning:"[동] 황폐시키다",pos:"v",syn:"destroy",ant:"build",ex:"The hurricane devastated the coastal town.",exKr:"허리케인이 해안 마을을 황폐시켰다."},
+{id:1009,word:"reap",meaning:"[동] 수확하다",pos:"v",syn:"harvest",ant:"sow",ex:"Farmers reap wheat in the late summer.",exKr:"농부들은 늦여름에 밀을 수확한다."},
+{id:1010,word:"overlook",meaning:"[동] 간과하다, 내려다보다",pos:"v",syn:"ignore",ant:"notice",ex:"Don\'t overlook the small details in the plan.",exKr:"계획의 작은 세부 사항을 간과하지 마세요."},
+{id:1011,word:"deliver",meaning:"[동] 배달하다, 연설을 하다",pos:"v",syn:"hand over",ant:"take",ex:"The package will be delivered by tomorrow.",exKr:"소포는 내일까지 배달될 것이다."},
+{id:1012,word:"reject",meaning:"[동] 거부하다, 거절하다",pos:"v",syn:"refuse",ant:"accept",ex:"She rejected the job offer politely.",exKr:"그녀는 정중하게 취업 제안을 거절했다."},
+{id:1013,word:"nourish",meaning:"[동] 영양분을 주다, 기르다",pos:"v",syn:"feed",ant:"starve",ex:"A balanced diet nourishes the body well.",exKr:"균형 잡힌 식단은 신체에 영양을 잘 공급한다."},
+{id:1014,word:"bay",meaning:"[명] 만",pos:"n",syn:"inlet",ant:"—",ex:"The ship sailed into the bay at sunrise.",exKr:"배가 일출 무렵 만으로 항해했다."},
+{id:1015,word:"stun",meaning:"[동] 놀라게 하다",pos:"v",syn:"amaze",ant:"bore",ex:"The news stunned everyone in the office.",exKr:"소식이 사무실의 모든 사람을 놀라게 했다."},
+{id:1016,word:"particular",meaning:"[형] 특정한",pos:"adj",syn:"specific",ant:"general",ex:"She has a particular interest in marine biology.",exKr:"그녀는 해양 생물학에 특별한 관심을 가지고 있다."},
+{id:1017,word:"bulletin",meaning:"[명] 게시물",pos:"n",syn:"notice",ant:"—",ex:"Check the bulletin board for new announcements.",exKr:"새로운 공지 사항을 위해 게시판을 확인하세요."},
+{id:1018,word:"fluid",meaning:"[형/명] 유동성의, 유동체",pos:"adj/n",syn:"liquid",ant:"solid",ex:"The patient needs to drink plenty of fluids.",exKr:"환자는 수분을 충분히 섭취해야 한다."},
+{id:1019,word:"affair",meaning:"[명] 일, 사건",pos:"n",syn:"matter",ant:"—",ex:"The company handled the affair professionally.",exKr:"회사는 그 일을 전문적으로 처리했다."},
+{id:1020,word:"dawn",meaning:"[명/동] 새벽, 날이 새다",pos:"n/v",syn:"sunrise",ant:"dusk",ex:"She woke up at dawn to watch the sunrise.",exKr:"그녀는 일출을 보기 위해 새벽에 일어났다."},
+{id:1021,word:"hostile",meaning:"[형] 적대적인",pos:"adj",syn:"aggressive",ant:"friendly",ex:"The crowd became hostile during the protest.",exKr:"군중은 시위 중 적대적으로 변했다."},
+{id:1022,word:"characteristic",meaning:"[명] 특징",pos:"n",syn:"feature",ant:"—",ex:"Honesty is a key characteristic of a good leader.",exKr:"정직함은 좋은 리더의 핵심 특징이다."},
+{id:1023,word:"respect",meaning:"[동/명] 존경하다, 존경",pos:"v/n",syn:"admire",ant:"disrespect",ex:"Students should respect their teachers.",exKr:"학생들은 선생님을 존경해야 한다."},
+{id:1024,word:"await",meaning:"[동] 기다리다",pos:"v",syn:"wait",ant:"—",ex:"A big surprise awaits you at the end.",exKr:"마지막에 큰 놀라움이 당신을 기다리고 있다."},
+{id:1025,word:"concrete",meaning:"[형] 구체적인",pos:"adj",syn:"specific",ant:"abstract",ex:"Please provide a concrete example to explain.",exKr:"설명하기 위한 구체적인 예를 들어 주세요."},
+{id:1026,word:"lease",meaning:"[동/명] 임대하다, 임대차 계약",pos:"v/n",syn:"rent",ant:"own",ex:"She signed a two-year lease on the apartment.",exKr:"그녀는 아파트 2년 임대 계약에 서명했다."},
+{id:1027,word:"racial",meaning:"[형] 인종의",pos:"adj",syn:"ethnic",ant:"—",ex:"The law prohibits racial discrimination in workplaces.",exKr:"법은 직장에서의 인종 차별을 금지한다."},
+{id:1028,word:"variable",meaning:"[형] 변하기 쉬운",pos:"adj",syn:"changeable",ant:"stable",ex:"Weather in spring can be quite variable.",exKr:"봄 날씨는 상당히 변덕스러울 수 있다."},
+{id:1029,word:"satisfy",meaning:"[동] 만족시키다",pos:"v",syn:"please",ant:"disappoint",ex:"The new menu satisfied most of the customers.",exKr:"새 메뉴는 대부분의 고객을 만족시켰다."},
+{id:1030,word:"rule",meaning:"[명/동] 규칙, 지배하다",pos:"n/v",syn:"regulation",ant:"—",ex:"Follow the rules of the workplace at all times.",exKr:"항상 직장 규칙을 따르세요."},
+{id:1031,word:"perseverance",meaning:"[명] 인내심",pos:"n",syn:"persistence",ant:"surrender",ex:"Success often requires great perseverance.",exKr:"성공은 종종 큰 인내심을 필요로 한다."},
+{id:1032,word:"fatal",meaning:"[형] 치명적인",pos:"adj",syn:"deadly",ant:"harmless",ex:"A fatal error in the system caused a shutdown.",exKr:"시스템의 치명적인 오류가 종료를 일으켰다."},
+{id:1033,word:"remove",meaning:"[동] 제거하다, 치우다",pos:"v",syn:"eliminate",ant:"keep",ex:"Please remove your shoes before entering.",exKr:"입장하기 전에 신발을 벗어주세요."},
+{id:1034,word:"invert",meaning:"[동] 거꾸로 하다",pos:"v",syn:"flip",ant:"right",ex:"Invert the bottle and shake before using.",exKr:"사용하기 전에 병을 거꾸로 뒤집어 흔드세요."},
+{id:1035,word:"tension",meaning:"[명] 긴장",pos:"n",syn:"stress",ant:"ease",ex:"Tension in the room was very high.",exKr:"방안의 긴장감이 매우 높았다."},
+{id:1036,word:"reign",meaning:"[명] 통치, 지배",pos:"n",syn:"rule",ant:"—",ex:"The king\'s reign lasted over forty years.",exKr:"왕의 통치는 40년 이상 지속되었다."},
+{id:1037,word:"crack",meaning:"[명/동] 금, 금이 가다",pos:"n/v",syn:"split",ant:"seal",ex:"There was a small crack in the wall.",exKr:"벽에 작은 균열이 있었다."},
+{id:1038,word:"startle",meaning:"[동] 깜짝 놀라게 하다",pos:"v",syn:"frighten",ant:"calm",ex:"A loud noise startled her while she was reading.",exKr:"그녀가 읽는 중에 큰 소음이 그녀를 깜짝 놀라게 했다."},
+{id:1039,word:"discourage",meaning:"[동] 낙담시키다, 말리다",pos:"v",syn:"deter",ant:"encourage",ex:"Don\'t let failure discourage you from trying again.",exKr:"실패가 다시 시도하는 것을 막게 하지 마세요."},
+{id:1040,word:"compensate",meaning:"[동] 보상하다",pos:"v",syn:"repay",ant:"harm",ex:"The company compensated employees for overtime.",exKr:"회사는 직원들에게 초과 근무 보상을 했다."},
+{id:1041,word:"convert",meaning:"[동] 전환시키다, 바꾸다",pos:"v",syn:"transform",ant:"keep",ex:"She converted the spare room into an office.",exKr:"그녀는 여분의 방을 사무실로 바꿨다."},
+{id:1042,word:"strike",meaning:"[동] 치다",pos:"v",syn:"hit",ant:"miss",ex:"Lightning struck the old oak tree twice.",exKr:"번개가 오래된 참나무를 두 번 쳤다."},
+{id:1043,word:"suppress",meaning:"[동] 억압하다, 참다",pos:"v",syn:"repress",ant:"release",ex:"She tried to suppress her laughter during the meeting.",exKr:"그녀는 회의 중 웃음을 참으려 했다."},
+{id:1044,word:"core",meaning:"[명] 핵심",pos:"n",syn:"center",ant:"surface",ex:"Trust is the core of every strong relationship.",exKr:"신뢰는 모든 강한 관계의 핵심이다."},
+{id:1045,word:"contribute",meaning:"[동] 공헌하다",pos:"v",syn:"give",ant:"take",ex:"Everyone can contribute to making the world better.",exKr:"누구나 세상을 더 좋게 만드는 데 기여할 수 있다."},
+{id:1046,word:"spear",meaning:"[명] 창",pos:"n",syn:"lance",ant:"—",ex:"Warriors carried spears into battle.",exKr:"전사들은 전투에 창을 들고 나갔다."},
+{id:1047,word:"renowned",meaning:"[형] 명성 있는",pos:"adj",syn:"famous",ant:"unknown",ex:"She is a renowned expert in her field.",exKr:"그녀는 자신의 분야에서 유명한 전문가이다."},
+{id:1048,word:"era",meaning:"[명] 시대",pos:"n",syn:"age",ant:"—",ex:"We are living in the digital era.",exKr:"우리는 디지털 시대에 살고 있다."},
+{id:1049,word:"withdraw",meaning:"[동] 인출하다",pos:"v",syn:"pull out",ant:"deposit",ex:"She withdrew cash from the ATM.",exKr:"그녀는 ATM에서 현금을 인출했다."},
+{id:1050,word:"immigrate",meaning:"[동] 이주하다",pos:"v",syn:"migrate",ant:"emigrate",ex:"His family immigrated to Canada in the 1990s.",exKr:"그의 가족은 1990년대에 캐나다로 이주했다."},
+{id:1051,word:"dignity",meaning:"[명] 존엄",pos:"n",syn:"honor",ant:"shame",ex:"Everyone deserves to be treated with dignity.",exKr:"모든 사람은 존엄하게 대우받을 자격이 있다."},
+{id:1052,word:"notify",meaning:"[동] 통보하다, 알리다",pos:"v",syn:"inform",ant:"conceal",ex:"Please notify us of any changes to your schedule.",exKr:"일정 변경이 있으면 알려 주세요."},
+{id:1053,word:"animate",meaning:"[형] 살아 있는",pos:"adj",syn:"alive",ant:"lifeless",ex:"The director used animation to bring characters to life.",exKr:"감독은 캐릭터에 생명을 불어넣기 위해 애니메이션을 사용했다."},
+{id:1054,word:"prevent",meaning:"[동] 예방하다, 막다",pos:"v",syn:"stop",ant:"allow",ex:"Regular exercise helps prevent heart disease.",exKr:"규칙적인 운동은 심장병 예방에 도움이 된다."},
+{id:1055,word:"bilingual",meaning:"[형] 2개 국어의",pos:"adj",syn:"multilingual",ant:"monolingual",ex:"She is bilingual in Korean and English.",exKr:"그녀는 한국어와 영어를 구사하는 이중 언어 사용자이다."},
+{id:1056,word:"mischief",meaning:"[명] 장난, 해악",pos:"n",syn:"trouble",ant:"—",ex:"The children got into mischief while unsupervised.",exKr:"아이들은 감독 없이 있는 동안 말썽을 부렸다."},
+{id:1057,word:"discriminate",meaning:"[동] 차별하다, 구별하다",pos:"v",syn:"differentiate",ant:"treat equally",ex:"It is wrong to discriminate against anyone.",exKr:"누구를 차별하는 것은 잘못이다."},
+{id:1058,word:"exemplify",meaning:"[동] 예시하다",pos:"v",syn:"illustrate",ant:"—",ex:"Her work exemplifies the highest professional standards.",exKr:"그녀의 작업은 최고의 전문적 기준을 예시한다."},
+{id:1059,word:"adhere",meaning:"[동] 고수하다",pos:"v",syn:"stick to",ant:"abandon",ex:"Athletes must adhere to the rules of the sport.",exKr:"운동선수들은 스포츠 규칙을 고수해야 한다."},
+{id:1060,word:"judge",meaning:"[동] 판단하다",pos:"v",syn:"assess",ant:"—",ex:"Don\'t judge a book by its cover.",exKr:"겉모습으로 판단하지 마세요."},
+{id:1061,word:"peculiar",meaning:"[형] 독특한",pos:"adj",syn:"strange",ant:"normal",ex:"She has a peculiar way of solving problems.",exKr:"그녀는 문제를 해결하는 독특한 방식이 있다."},
+{id:1062,word:"sake",meaning:"[명] 위함, 목적",pos:"n",syn:"benefit",ant:"—",ex:"She worked hard for the sake of her family.",exKr:"그녀는 가족을 위해 열심히 일했다."},
+{id:1063,word:"choke",meaning:"[동] 질식시키다",pos:"v",syn:"suffocate",ant:"breathe",ex:"The thick smoke choked the firefighters.",exKr:"짙은 연기가 소방관들을 질식시켰다."},
+{id:1064,word:"folktale",meaning:"[명] 민간 설화, 전설",pos:"n",syn:"legend",ant:"—",ex:"The folktale was passed down through generations.",exKr:"민간 설화가 세대를 통해 전해 내려왔다."},
+{id:1065,word:"simultaneously",meaning:"[부] 동시에",pos:"adv",syn:"at the same time",ant:"separately",ex:"Two events happened simultaneously that evening.",exKr:"그날 저녁 두 사건이 동시에 일어났다."},
+{id:1066,word:"range",meaning:"[명] 범위",pos:"n",syn:"scope",ant:"—",ex:"The store offers a wide range of products.",exKr:"가게는 다양한 범위의 제품을 제공한다."},
+{id:1067,word:"groom",meaning:"[명] 신랑",pos:"n",syn:"bridegroom",ant:"bride",ex:"The groom looked nervous before the wedding.",exKr:"신랑은 결혼식 전에 긴장해 보였다."},
+{id:1068,word:"supernatural",meaning:"[형] 초자연적인",pos:"adj",syn:"paranormal",ant:"natural",ex:"The story involves supernatural events.",exKr:"이야기는 초자연적인 사건들을 포함한다."},
+{id:1069,word:"tender",meaning:"[형] 부드러운",pos:"adj",syn:"gentle",ant:"rough",ex:"The steak was perfectly cooked and tender.",exKr:"스테이크는 완벽하게 조리되어 부드러웠다."},
+{id:1070,word:"instinct",meaning:"[명] 본능",pos:"n",syn:"intuition",ant:"reason",ex:"Animals rely on instinct to survive.",exKr:"동물들은 생존을 위해 본능에 의존한다."},
+{id:1071,word:"gigantic",meaning:"[형] 거대한",pos:"adj",syn:"enormous",ant:"tiny",ex:"The gigantic statue stood at the city entrance.",exKr:"거대한 조각상이 도시 입구에 서 있었다."},
+{id:1072,word:"meditate",meaning:"[동] 명상하다",pos:"v",syn:"reflect",ant:"—",ex:"She meditates every morning for thirty minutes.",exKr:"그녀는 매일 아침 30분씩 명상한다."},
+{id:1073,word:"mow",meaning:"[동] 풀을 베다",pos:"v",syn:"cut",ant:"plant",ex:"He mowed the lawn every Saturday morning.",exKr:"그는 매주 토요일 아침 잔디를 깎았다."},
+{id:1074,word:"evolve",meaning:"[동] 진화하다, 발전하다",pos:"v",syn:"develop",ant:"regress",ex:"Technology continues to evolve at a rapid pace.",exKr:"기술은 계속 빠른 속도로 발전하고 있다."},
+{id:1075,word:"chase",meaning:"[동] 추격하다, 쫓다",pos:"v",syn:"pursue",ant:"flee",ex:"The dog chased the ball across the yard.",exKr:"개가 마당을 가로질러 공을 쫓았다."},
+{id:1076,word:"afflict",meaning:"[동] 괴롭히다",pos:"v",syn:"trouble",ant:"comfort",ex:"The disease afflicts millions of people worldwide.",exKr:"그 질병은 전 세계 수백만 명을 괴롭힌다."},
+{id:1077,word:"literate",meaning:"[형] 읽고 쓸 수 있는",pos:"adj",syn:"educated",ant:"illiterate",ex:"A literate population is key to national development.",exKr:"문해력 있는 인구는 국가 발전의 핵심이다."},
+{id:1078,word:"coherent",meaning:"[형] 통일성 있는, 조리 있는",pos:"adj",syn:"logical",ant:"incoherent",ex:"Her argument was clear and coherent.",exKr:"그녀의 주장은 명확하고 조리 있었다."},
+{id:1079,word:"intolerable",meaning:"[형] 참을 수 없는",pos:"adj",syn:"unbearable",ant:"tolerable",ex:"The heat in the desert was intolerable.",exKr:"사막의 더위는 참을 수 없었다."},
+{id:1080,word:"fountain",meaning:"[명] 분수",pos:"n",syn:"spring",ant:"—",ex:"Children played around the fountain in the park.",exKr:"아이들이 공원의 분수 주위에서 놀았다."},
+{id:1081,word:"bold",meaning:"[형] 대담한, 선이 굵은",pos:"adj",syn:"brave",ant:"timid",ex:"She made a bold decision to start her own business.",exKr:"그녀는 자신의 사업을 시작하는 대담한 결정을 내렸다."},
+{id:1082,word:"compliment",meaning:"[동/명] 칭찬하다, 칭찬",pos:"v/n",syn:"praise",ant:"insult",ex:"He complimented her on her excellent presentation.",exKr:"그는 그녀의 훌륭한 발표에 칭찬을 했다."},
+{id:1083,word:"summit",meaning:"[명] 정상",pos:"n",syn:"peak",ant:"base",ex:"The climbers reached the summit at noon.",exKr:"등반가들은 정오에 정상에 도달했다."},
+{id:1084,word:"troop",meaning:"[명] 무리, 군대",pos:"n",syn:"army",ant:"—",ex:"A troop of soldiers marched through the city.",exKr:"한 무리의 군인들이 도시를 행진했다."},
+{id:1085,word:"alter",meaning:"[동] 바꾸다, 변경하다",pos:"v",syn:"change",ant:"keep",ex:"She altered her dress to fit perfectly.",exKr:"그녀는 드레스를 완벽하게 맞도록 수정했다."},
+{id:1086,word:"conceive",meaning:"[동] 생각해 내다",pos:"v",syn:"imagine",ant:"—",ex:"He conceived the idea while on vacation.",exKr:"그는 휴가 중에 아이디어를 생각해 냈다."},
+{id:1087,word:"durability",meaning:"[명] 내구성",pos:"n",syn:"strength",ant:"fragility",ex:"The durability of the product impressed buyers.",exKr:"제품의 내구성이 구매자들에게 인상을 줬다."},
+{id:1088,word:"destroy",meaning:"[동] 파괴하다",pos:"v",syn:"ruin",ant:"build",ex:"The flood destroyed hundreds of homes.",exKr:"홍수가 수백 채의 집을 파괴했다."},
+{id:1089,word:"shallow",meaning:"[형] 얕은, 피상적인",pos:"adj",syn:"superficial",ant:"deep",ex:"The river is too shallow to swim in safely.",exKr:"강이 너무 얕아서 안전하게 수영할 수 없다."},
+{id:1090,word:"face",meaning:"[명/동] 얼굴, 직면하다",pos:"n/v",syn:"confront",ant:"avoid",ex:"She bravely faced her fears on stage.",exKr:"그녀는 무대에서 두려움에 용감하게 맞섰다."},
+{id:1091,word:"promote",meaning:"[동] 승진시키다, 홍보하다",pos:"v",syn:"advance",ant:"demote",ex:"The company promoted her to senior manager.",exKr:"회사는 그녀를 선임 관리자로 승진시켰다."},
+{id:1092,word:"weep",meaning:"[동] 울다",pos:"v",syn:"cry",ant:"laugh",ex:"She wept when she heard the sad news.",exKr:"그녀는 슬픈 소식을 듣고 울었다."},
+{id:1093,word:"grasp",meaning:"[동] 붙잡다",pos:"v",syn:"grab",ant:"release",ex:"She grasped the rope tightly to stay safe.",exKr:"그녀는 안전하게 있기 위해 밧줄을 꽉 붙잡았다."},
+{id:1094,word:"overall",meaning:"[형] 전반적인, 전체의",pos:"adj",syn:"total",ant:"partial",ex:"The overall quality of the product is excellent.",exKr:"제품의 전반적인 품질이 훌륭하다."},
+{id:1095,word:"superstition",meaning:"[명] 미신",pos:"n",syn:"myth",ant:"logic",ex:"Many people still believe in superstition.",exKr:"많은 사람들이 아직도 미신을 믿는다."},
+{id:1096,word:"colony",meaning:"[명] 식민지",pos:"n",syn:"territory",ant:"—",ex:"The island was a British colony for many years.",exKr:"그 섬은 수년간 영국 식민지였다."},
+{id:1097,word:"absurd",meaning:"[형] 불합리한, 우스꽝스러운",pos:"adj",syn:"ridiculous",ant:"logical",ex:"It was absurd to cancel the event because of drizzle.",exKr:"이슬비 때문에 행사를 취소하는 것은 불합리했다."},
+{id:1098,word:"dormitory",meaning:"[명] 기숙사",pos:"n",syn:"hostel",ant:"—",ex:"She lives in the university dormitory on campus.",exKr:"그녀는 캠퍼스 내 대학 기숙사에 살고 있다."},
+{id:1099,word:"conduct",meaning:"[동/명] 수행하다, 행위",pos:"v/n",syn:"perform",ant:"—",ex:"The researchers conducted an experiment.",exKr:"연구자들은 실험을 수행했다."},
+{id:1100,word:"prone",meaning:"[형] ~하는 경향이 있는",pos:"adj",syn:"likely",ant:"unlikely",ex:"She is prone to allergies in spring.",exKr:"그녀는 봄에 알레르기가 생기는 경향이 있다."},
+{id:1101,word:"conceal",meaning:"[동] 숨기다",pos:"v",syn:"hide",ant:"reveal",ex:"He concealed the truth from his colleagues.",exKr:"그는 동료들로부터 진실을 숨겼다."},
+{id:1102,word:"retreat",meaning:"[동/명] 후퇴하다, 후퇴",pos:"v/n",syn:"withdraw",ant:"advance",ex:"The army was forced to retreat after the battle.",exKr:"군대는 전투 후 후퇴할 수밖에 없었다."},
+{id:1103,word:"compulsive",meaning:"[형] 강제적인, 강박의",pos:"adj",syn:"obsessive",ant:"voluntary",ex:"He has a compulsive habit of checking his phone.",exKr:"그는 강박적으로 휴대폰을 확인하는 습관이 있다."},
+{id:1104,word:"clinic",meaning:"[명] 전문 병원, 개인 병원",pos:"n",syn:"hospital",ant:"—",ex:"She went to the dental clinic for a check-up.",exKr:"그녀는 검진을 위해 치과에 갔다."},
+{id:1105,word:"banner",meaning:"[명] 현수막",pos:"n",syn:"sign",ant:"—",ex:"A large banner was hung above the entrance.",exKr:"큰 현수막이 입구 위에 걸려 있었다."},
+{id:1106,word:"formulate",meaning:"[동] 만들어내다, 공식화하다",pos:"v",syn:"develop",ant:"—",ex:"Scientists formulated a new theory about climate.",exKr:"과학자들이 기후에 관한 새로운 이론을 공식화했다."},
+{id:1107,word:"vow",meaning:"[명/동] 맹세, 맹세하다",pos:"n/v",syn:"promise",ant:"break",ex:"She vowed to never give up on her dreams.",exKr:"그녀는 꿈을 절대 포기하지 않겠다고 맹세했다."},
+{id:1108,word:"malnutrition",meaning:"[명] 영양실조",pos:"n",syn:"starvation",ant:"nutrition",ex:"Malnutrition is still a serious issue in many countries.",exKr:"영양실조는 여전히 많은 나라에서 심각한 문제이다."},
+{id:1109,word:"relate",meaning:"[동] 관련시키다",pos:"v",syn:"connect",ant:"separate",ex:"She could not relate to the characters in the book.",exKr:"그녀는 책의 등장인물들에게 공감할 수 없었다."},
+{id:1110,word:"undergo",meaning:"[동] 겪다",pos:"v",syn:"experience",ant:"avoid",ex:"She underwent major surgery last month.",exKr:"그녀는 지난달 대수술을 받았다."},
+{id:1111,word:"boast",meaning:"[동] 자랑하다",pos:"v",syn:"brag",ant:"humble",ex:"He boasted about winning the competition.",exKr:"그는 대회에서 우승한 것을 자랑했다."},
+{id:1112,word:"neutral",meaning:"[형] 중립의",pos:"adj",syn:"unbiased",ant:"partial",ex:"Switzerland remained neutral during the war.",exKr:"스위스는 전쟁 중에 중립을 유지했다."},
+{id:1113,word:"stain",meaning:"[명] 얼룩",pos:"n",syn:"mark",ant:"—",ex:"The coffee left a stain on the white shirt.",exKr:"커피가 흰 셔츠에 얼룩을 남겼다."},
+{id:1114,word:"incentive",meaning:"[명] 장려책, 자극",pos:"n",syn:"motivation",ant:"deterrent",ex:"Bonuses act as an incentive for employees.",exKr:"보너스는 직원들에게 장려책으로 작용한다."},
+{id:1115,word:"float",meaning:"[동] 뜨다, 떠다니다",pos:"v",syn:"drift",ant:"sink",ex:"The boat floated gently on the calm water.",exKr:"배가 잔잔한 물 위에 조용히 떠다녔다."},
+{id:1116,word:"tendency",meaning:"[명] 경향",pos:"n",syn:"trend",ant:"—",ex:"There is a growing tendency to work remotely.",exKr:"원격 근무를 하는 경향이 증가하고 있다."},
+{id:1117,word:"applause",meaning:"[명] 박수갈채",pos:"n",syn:"clapping",ant:"silence",ex:"The audience gave the performer a standing applause.",exKr:"관객은 공연자에게 기립 박수를 보냈다."},
+{id:1118,word:"wrestle",meaning:"[동] 싸우다, 씨름하다",pos:"v",syn:"struggle",ant:"—",ex:"She wrestled with the difficult math problem.",exKr:"그녀는 어려운 수학 문제와 씨름했다."},
+{id:1119,word:"sensation",meaning:"[명] 감각, 느낌",pos:"n",syn:"feeling",ant:"—",ex:"She felt a warm sensation after drinking tea.",exKr:"차를 마신 후 따뜻한 느낌이 들었다."},
+{id:1120,word:"Confucian",meaning:"[형] 공자의, 유교의",pos:"adj",syn:"ethical",ant:"—",ex:"Confucian values emphasize respect for elders.",exKr:"유교적 가치관은 어른에 대한 존경을 강조한다."},
+{id:1121,word:"diameter",meaning:"[명] 지름",pos:"n",syn:"width",ant:"—",ex:"The diameter of the circle was ten centimeters.",exKr:"원의 지름은 10센티미터였다."},
+{id:1122,word:"ultrasound",meaning:"[명] 초음파",pos:"n",syn:"scan",ant:"—",ex:"The doctor used ultrasound to examine the baby.",exKr:"의사는 초음파를 이용해 아기를 검사했다."},
+{id:1123,word:"propriety",meaning:"[명] 적절성, 예의바름",pos:"n",syn:"decorum",ant:"impropriety",ex:"She always acted with great propriety.",exKr:"그녀는 항상 매우 예의 바르게 행동했다."},
+{id:1124,word:"anecdote",meaning:"[명] 일화",pos:"n",syn:"story",ant:"—",ex:"He shared an amusing anecdote from his travels.",exKr:"그는 여행에서 있었던 재미있는 일화를 공유했다."},
+{id:1125,word:"shrub",meaning:"[명] 관목",pos:"n",syn:"bush",ant:"tree",ex:"The garden was lined with flowering shrubs.",exKr:"정원은 꽃이 피는 관목으로 줄지어 있었다."},
+{id:1126,word:"pledge",meaning:"[명/동] 서약, 서약하다",pos:"n/v",syn:"promise",ant:"betray",ex:"She pledged to donate ten percent of her salary.",exKr:"그녀는 급여의 10%를 기부하겠다고 서약했다."},
+{id:1127,word:"cost",meaning:"[명/동] 비용, 비용이 들다",pos:"n/v",syn:"price",ant:"—",ex:"The renovation cost more than expected.",exKr:"리노베이션은 예상보다 더 많은 비용이 들었다."},
+{id:1128,word:"geology",meaning:"[명] 지질학",pos:"n",syn:"earth science",ant:"—",ex:"She majored in geology at university.",exKr:"그녀는 대학에서 지질학을 전공했다."},
+{id:1129,word:"detect",meaning:"[동] 찾아내다, 감지하다",pos:"v",syn:"discover",ant:"miss",ex:"The sensor detected a small gas leak.",exKr:"센서가 작은 가스 누출을 감지했다."},
+{id:1130,word:"temperate",meaning:"[형] 절제하는, 기후가 온화한",pos:"adj",syn:"mild",ant:"extreme",ex:"Korea has a temperate climate with four seasons.",exKr:"한국은 사계절이 있는 온화한 기후를 가지고 있다."},
+{id:1131,word:"soar",meaning:"[동] 급등하다, 날아오르다",pos:"v",syn:"rise",ant:"fall",ex:"House prices soared in the capital last year.",exKr:"작년에 수도의 집값이 급등했다."},
+{id:1132,word:"mock",meaning:"[동/형] 놀리다, 가짜의",pos:"v/adj",syn:"imitate",ant:"respect",ex:"The students mocked the strict new rules.",exKr:"학생들은 엄격한 새 규칙을 비웃었다."},
+{id:1133,word:"disclose",meaning:"[동] 폭로하다, 드러내다",pos:"v",syn:"reveal",ant:"hide",ex:"She refused to disclose confidential information.",exKr:"그녀는 기밀 정보를 공개하기를 거부했다."},
+{id:1134,word:"exhibit",meaning:"[동/명] 전시하다, 전시품",pos:"v/n",syn:"display",ant:"—",ex:"The gallery will exhibit her artwork next month.",exKr:"갤러리는 다음 달에 그녀의 작품을 전시할 것이다."},
+{id:1135,word:"symptom",meaning:"[명] 증상, 증후",pos:"n",syn:"sign",ant:"—",ex:"Fever is a common symptom of infection.",exKr:"발열은 감염의 일반적인 증상이다."},
+{id:1136,word:"manage",meaning:"[동] 경영하다, 간신히 해내다",pos:"v",syn:"handle",ant:"fail",ex:"She manages a team of twenty people.",exKr:"그녀는 20명의 팀을 관리한다."},
+{id:1137,word:"awkward",meaning:"[형] 어색한, 서투른",pos:"adj",syn:"clumsy",ant:"graceful",ex:"It was an awkward silence after the argument.",exKr:"논쟁 후 어색한 침묵이 흘렀다."},
+{id:1138,word:"grind",meaning:"[동] 갈다",pos:"v",syn:"crush",ant:"—",ex:"She ground the coffee beans every morning.",exKr:"그녀는 매일 아침 커피 콩을 갈았다."},
+{id:1139,word:"expose",meaning:"[동] 노출시키다, 폭로하다",pos:"v",syn:"reveal",ant:"hide",ex:"Don\'t expose your skin to the sun too long.",exKr:"피부를 너무 오래 햇빛에 노출시키지 마세요."},
+{id:1140,word:"closet",meaning:"[명] 벽장",pos:"n",syn:"wardrobe",ant:"—",ex:"She organized all her clothes in the closet.",exKr:"그녀는 벽장에 모든 옷을 정리했다."},
+{id:1141,word:"damp",meaning:"[형] 축축한",pos:"adj",syn:"moist",ant:"dry",ex:"The basement walls were cold and damp.",exKr:"지하실 벽이 차갑고 축축했다."},
+{id:1142,word:"script",meaning:"[명] 대본",pos:"n",syn:"text",ant:"—",ex:"The actors memorized their scripts in a week.",exKr:"배우들은 일주일 만에 대본을 암기했다."},
+{id:1143,word:"possibility",meaning:"[명] 가능성, 기회",pos:"n",syn:"chance",ant:"impossibility",ex:"There is a strong possibility of rain today.",exKr:"오늘 비가 올 가능성이 높다."},
+{id:1144,word:"fad",meaning:"[명] 일시적인 유행",pos:"n",syn:"trend",ant:"tradition",ex:"The diet plan turned out to be just a fad.",exKr:"그 다이어트 계획은 일시적인 유행에 불과했다."},
+{id:1145,word:"sibling",meaning:"[명] 형제, 자매",pos:"n",syn:"brother or sister",ant:"—",ex:"She has three siblings, two brothers and one sister.",exKr:"그녀는 남자 형제 둘과 여자 형제 하나, 총 셋이 있다."},
+{id:1146,word:"linger",meaning:"[동] 남아 있다, 어슬렁거리다",pos:"v",syn:"remain",ant:"hurry",ex:"The smell of the food lingered in the kitchen.",exKr:"음식 냄새가 주방에 남아 있었다."},
+{id:1147,word:"flourish",meaning:"[동] 번성하다, 건강하다",pos:"v",syn:"thrive",ant:"decline",ex:"The small business flourished in its first year.",exKr:"작은 사업체가 첫 해에 번성했다."},
+{id:1148,word:"discharge",meaning:"[동/명] 해고하다, 방출하다",pos:"v/n",syn:"release",ant:"hire",ex:"The patient was discharged from hospital after recovery.",exKr:"환자는 회복 후 병원에서 퇴원했다."},
+{id:1149,word:"thorough",meaning:"[형] 철저한",pos:"adj",syn:"complete",ant:"superficial",ex:"The police conducted a thorough investigation.",exKr:"경찰은 철저한 수사를 실시했다."},
+{id:1150,word:"undertake",meaning:"[동] 착수하다, 약속하다",pos:"v",syn:"begin",ant:"quit",ex:"She undertook the challenging project alone.",exKr:"그녀는 홀로 도전적인 프로젝트에 착수했다."},
+{id:1151,word:"cord",meaning:"[명] 끈, 전기코드",pos:"n",syn:"rope",ant:"—",ex:"The lamp cord was frayed and needed replacing.",exKr:"램프 전선이 닳아 교체가 필요했다."},
+{id:1152,word:"linguistic",meaning:"[형] 언어의, 언어학의",pos:"adj",syn:"verbal",ant:"—",ex:"She has exceptional linguistic abilities.",exKr:"그녀는 뛰어난 언어 능력을 가지고 있다."},
+{id:1153,word:"remedy",meaning:"[명] 치료",pos:"n",syn:"cure",ant:"disease",ex:"Drinking warm water is a traditional remedy.",exKr:"따뜻한 물 마시는 것은 전통적인 치료법이다."},
+{id:1154,word:"sole",meaning:"[형] 유일한, 단독의",pos:"adj",syn:"only",ant:"shared",ex:"She is the sole owner of the company.",exKr:"그녀는 회사의 유일한 소유자이다."},
+{id:1155,word:"sophomore",meaning:"[명] 2학년생",pos:"n",syn:"second-year student",ant:"—",ex:"She is a sophomore studying computer science.",exKr:"그녀는 컴퓨터 공학을 공부하는 2학년 학생이다."},
+{id:1156,word:"panel",meaning:"[명] 판",pos:"n",syn:"board",ant:"—",ex:"A panel of experts reviewed the applications.",exKr:"전문가 패널이 지원서를 검토했다."},
+{id:1157,word:"suitor",meaning:"[명] 소송인, 구혼자",pos:"n",syn:"admirer",ant:"—",ex:"She had many suitors but chose to stay single.",exKr:"그녀는 많은 구혼자가 있었지만 독신을 택했다."},
+{id:1158,word:"pillar",meaning:"[명] 기둥",pos:"n",syn:"column",ant:"—",ex:"Trust is a key pillar of any good relationship.",exKr:"신뢰는 좋은 관계의 핵심 기둥이다."},
+{id:1159,word:"explode",meaning:"[동] 폭발하다",pos:"v",syn:"burst",ant:"implode",ex:"The firework exploded with a brilliant flash.",exKr:"폭죽이 찬란한 섬광과 함께 폭발했다."},
+{id:1160,word:"illusion",meaning:"[명] 착각, 환각",pos:"n",syn:"delusion",ant:"reality",ex:"The magician created an illusion of disappearing.",exKr:"마술사는 사라지는 착각을 만들었다."},
+{id:1161,word:"draft",meaning:"[명/동] 초고, 초안을 그리다",pos:"n/v",syn:"outline",ant:"finalize",ex:"She wrote the first draft of the report.",exKr:"그녀는 보고서의 첫 번째 초안을 작성했다."},
+{id:1162,word:"crude",meaning:"[형] 조잡한, 있는 그대로의",pos:"adj",syn:"rough",ant:"refined",ex:"His crude humor offended some people.",exKr:"그의 저속한 유머가 일부 사람들을 불쾌하게 했다."},
+{id:1163,word:"supplement",meaning:"[동/명] 보완하다, 보충",pos:"v/n",syn:"add",ant:"—",ex:"She takes vitamins as a daily supplement.",exKr:"그녀는 매일 비타민을 보충제로 복용한다."},
+{id:1164,word:"velocity",meaning:"[명] 속도",pos:"n",syn:"speed",ant:"—",ex:"The velocity of the bullet was measured precisely.",exKr:"총알의 속도가 정밀하게 측정되었다."},
+{id:1165,word:"tame",meaning:"[동/형] 길들이다, 길들여진",pos:"v/adj",syn:"domesticate",ant:"wild",ex:"The zookeeper tamed the young lion.",exKr:"사육사가 어린 사자를 길들였다."},
+{id:1166,word:"molecule",meaning:"[명] 분자",pos:"n",syn:"particle",ant:"—",ex:"Water is made up of two hydrogen atoms and one oxygen molecule.",exKr:"물은 두 개의 수소 원자와 하나의 산소 분자로 이루어져 있다."},
+{id:1167,word:"reed",meaning:"[명] 갈대",pos:"n",syn:"grass",ant:"—",ex:"The river bank was covered with tall reeds.",exKr:"강둑은 키 큰 갈대로 덮여 있었다."},
+{id:1168,word:"dismay",meaning:"[명/동] 실망, 크게 실망시키다",pos:"n/v",syn:"distress",ant:"comfort",ex:"She was filled with dismay at the bad news.",exKr:"그녀는 나쁜 소식에 크게 실망했다."},
+{id:1169,word:"diagnose",meaning:"[동] 진단하다",pos:"v",syn:"identify",ant:"—",ex:"The doctor diagnosed her with a vitamin deficiency.",exKr:"의사는 그녀에게 비타민 결핍이라고 진단했다."},
+{id:1170,word:"versus",meaning:"[전] ~와 대비하여",pos:"prep",syn:"against",ant:"—",ex:"The match is Korea versus Japan next weekend.",exKr:"다음 주말에 한국 대 일본 경기가 있다."},
+{id:1171,word:"reservoir",meaning:"[명] 저수지",pos:"n",syn:"dam",ant:"—",ex:"The reservoir supplies water to the entire city.",exKr:"저수지가 도시 전체에 물을 공급한다."},
+{id:1172,word:"conform",meaning:"[동] 따르다, 순응하다",pos:"v",syn:"comply",ant:"rebel",ex:"Students must conform to school regulations.",exKr:"학생들은 학교 규정을 따라야 한다."},
+{id:1173,word:"spacious",meaning:"[형] 넓은, 훤히 트인",pos:"adj",syn:"roomy",ant:"cramped",ex:"The new office is very spacious and bright.",exKr:"새 사무실은 매우 넓고 밝다."},
+{id:1174,word:"weave",meaning:"[동/명] 천을 짜다, 짜기",pos:"v/n",syn:"knit",ant:"unravel",ex:"She weaves baskets by hand.",exKr:"그녀는 손으로 바구니를 짠다."},
+{id:1175,word:"ceremony",meaning:"[명] 의식, 식",pos:"n",syn:"ritual",ant:"—",ex:"The graduation ceremony was held outdoors.",exKr:"졸업식이 야외에서 거행되었다."},
+{id:1176,word:"motive",meaning:"[명] 동기, 이유",pos:"n",syn:"reason",ant:"—",ex:"The police investigated the motive for the crime.",exKr:"경찰은 범죄 동기를 조사했다."},
+{id:1177,word:"prominent",meaning:"[형] 두드러진",pos:"adj",syn:"notable",ant:"obscure",ex:"She is a prominent figure in the art world.",exKr:"그녀는 예술계에서 두드러진 인물이다."},
+{id:1178,word:"archaeology",meaning:"[명] 고고학",pos:"n",syn:"ancient study",ant:"—",ex:"He studied archaeology at a top university.",exKr:"그는 명문 대학에서 고고학을 공부했다."},
+{id:1179,word:"rigid",meaning:"[형] 엄격한, 굳은",pos:"adj",syn:"strict",ant:"flexible",ex:"The company has rigid rules about attendance.",exKr:"회사는 출근에 대한 엄격한 규칙을 가지고 있다."},
+{id:1180,word:"inferior",meaning:"[형] 열등한, 질 낮은",pos:"adj",syn:"lesser",ant:"superior",ex:"The cheap brand was clearly inferior in quality.",exKr:"저렴한 브랜드는 품질이 명확히 열등했다."},
+{id:1181,word:"subtract",meaning:"[동] 빼다",pos:"v",syn:"deduct",ant:"add",ex:"Subtract ten from one hundred to get ninety.",exKr:"100에서 10을 빼면 90이 된다."},
+{id:1182,word:"impulse",meaning:"[명] 충동, 욕구",pos:"n",syn:"urge",ant:"restraint",ex:"She bought the jacket on impulse.",exKr:"그녀는 충동적으로 재킷을 샀다."},
+{id:1183,word:"utmost",meaning:"[형/명] 최대한의, 최대한도",pos:"adj/n",syn:"maximum",ant:"minimum",ex:"She gave her utmost effort in the competition.",exKr:"그녀는 대회에서 최대한의 노력을 기울였다."},
+{id:1184,word:"proficient",meaning:"[형] 숙달된",pos:"adj",syn:"skilled",ant:"incompetent",ex:"She is proficient in three foreign languages.",exKr:"그녀는 3개의 외국어에 숙달되어 있다."},
+{id:1185,word:"accumulate",meaning:"[동] 모으다, 축적하다",pos:"v",syn:"gather",ant:"scatter",ex:"He accumulated a great deal of wealth over time.",exKr:"그는 시간이 지남에 따라 많은 부를 축적했다."},
+{id:1186,word:"navigate",meaning:"[동] 길을 찾다, 항해하다",pos:"v",syn:"guide",ant:"—",ex:"The captain navigated the ship through the storm.",exKr:"선장이 폭풍 속에서 배를 항해했다."},
+{id:1187,word:"equity",meaning:"[명] 자기자본, 공평",pos:"n",syn:"fairness",ant:"inequality",ex:"Gender equity is important in all workplaces.",exKr:"성별 평등은 모든 직장에서 중요하다."},
+{id:1188,word:"violate",meaning:"[동] 위반하다, 침해하다",pos:"v",syn:"breach",ant:"obey",ex:"He violated the terms of the contract.",exKr:"그는 계약 조건을 위반했다."},
+{id:1189,word:"ambitious",meaning:"[형] 야망을 가진",pos:"adj",syn:"driven",ant:"unambitious",ex:"She is ambitious and works toward big goals.",exKr:"그녀는 야망이 있고 큰 목표를 향해 일한다."},
+{id:1190,word:"intact",meaning:"[형] 온전한, 손상되지 않은",pos:"adj",syn:"undamaged",ant:"broken",ex:"The old building remained intact after the earthquake.",exKr:"오래된 건물은 지진 후에도 온전히 남아 있었다."},
+{id:1191,word:"plea",meaning:"[명] 애원, 탄원",pos:"n",syn:"appeal",ant:"—",ex:"She made a heartfelt plea for forgiveness.",exKr:"그녀는 진심 어린 용서를 탄원했다."},
+{id:1192,word:"attend",meaning:"[동] 참석하다, 돌보다",pos:"v",syn:"join",ant:"miss",ex:"She attended the conference in New York.",exKr:"그녀는 뉴욕 회의에 참석했다."},
+{id:1193,word:"trim",meaning:"[동/형] 다듬다, 잘 정돈된",pos:"v/adj",syn:"cut",ant:"overgrow",ex:"He trimmed the bushes in the front garden.",exKr:"그는 앞 정원의 덤불을 다듬었다."},
+{id:1194,word:"embody",meaning:"[동] 구체화하다, 포함하다",pos:"v",syn:"represent",ant:"exclude",ex:"The project embodies the spirit of innovation.",exKr:"프로젝트는 혁신의 정신을 구체화한다."},
+{id:1195,word:"characteristic",meaning:"[명/형] 특징, 특유의",pos:"n/adj",syn:"trait",ant:"—",ex:"Flexibility is a characteristic of rubber.",exKr:"유연성은 고무의 특성이다."},
+{id:1196,word:"consist",meaning:"[동] ~로 구성되다",pos:"v",syn:"comprise",ant:"—",ex:"The team consists of five skilled engineers.",exKr:"팀은 5명의 숙련된 엔지니어로 구성된다."},
+{id:1197,word:"boundary",meaning:"[명] 경계, 한계",pos:"n",syn:"border",ant:"center",ex:"The fence marks the boundary of the property.",exKr:"울타리는 부동산의 경계를 표시한다."},
+{id:1198,word:"attack",meaning:"[동/명] 공격하다, 공격",pos:"v/n",syn:"assault",ant:"defend",ex:"The army launched a surprise attack at dawn.",exKr:"군대가 새벽에 기습 공격을 개시했다."},
+{id:1199,word:"confine",meaning:"[동] 제한하다, 가두다",pos:"v",syn:"restrict",ant:"free",ex:"The injured bird was confined in a small cage.",exKr:"부상당한 새가 작은 새장에 갇혀 있었다."},
+{id:1200,word:"dispatch",meaning:"[명/동] 급파, 파견하다",pos:"v/n",syn:"send",ant:"recall",ex:"Emergency crews were dispatched to the scene.",exKr:"응급 대원들이 현장에 파견되었다."},
+{id:1201,word:"regret",meaning:"[동/명] 후회하다, 후회",pos:"v/n",syn:"remorse",ant:"satisfaction",ex:"She regretted not studying harder for the exam.",exKr:"그녀는 시험을 위해 더 열심히 공부하지 않은 것을 후회했다."},
+{id:1202,word:"coffin",meaning:"[명] 관",pos:"n",syn:"casket",ant:"—",ex:"The coffin was carried by six pallbearers.",exKr:"관은 여섯 명의 운구원에 의해 운반되었다."},
+{id:1203,word:"divine",meaning:"[형] 신성한",pos:"adj",syn:"holy",ant:"ordinary",ex:"The temple was considered a divine place.",exKr:"사원은 신성한 장소로 여겨졌다."},
+{id:1204,word:"revenue",meaning:"[명] 수익",pos:"n",syn:"income",ant:"expense",ex:"The company reported record revenue this year.",exKr:"회사는 올해 기록적인 수익을 발표했다."},
+{id:1205,word:"corrupt",meaning:"[형/동] 부패한, 부패하다",pos:"adj/v",syn:"dishonest",ant:"honest",ex:"The corrupt official was removed from office.",exKr:"부패한 공무원이 직에서 해임되었다."},
+{id:1206,word:"probe",meaning:"[동/명] 조사하다, 조사",pos:"v/n",syn:"investigate",ant:"—",ex:"Authorities probed the cause of the accident.",exKr:"당국이 사고 원인을 조사했다."},
+{id:1207,word:"factual",meaning:"[형] 실제의",pos:"adj",syn:"accurate",ant:"fictional",ex:"Ensure all information in the report is factual.",exKr:"보고서의 모든 정보가 사실인지 확인하세요."},
+{id:1208,word:"swamp",meaning:"[명] 늪, 습지",pos:"n",syn:"marsh",ant:"—",ex:"The hikers got lost in the swamp.",exKr:"하이커들은 늪에서 길을 잃었다."},
+{id:1209,word:"expedition",meaning:"[명] 탐험",pos:"n",syn:"journey",ant:"—",ex:"The team set off on an expedition to the Arctic.",exKr:"팀이 북극 탐험을 위해 출발했다."},
+{id:1210,word:"abnormal",meaning:"[형] 이상한, 비정상의",pos:"adj",syn:"unusual",ant:"normal",ex:"The test showed abnormal blood pressure levels.",exKr:"검사 결과 비정상적인 혈압 수치가 나왔다."},
+{id:1211,word:"storage",meaning:"[명] 저장소, 저장",pos:"n",syn:"warehouse",ant:"—",ex:"The storage room is full of old equipment.",exKr:"창고가 오래된 장비로 가득 차 있다."},
+{id:1212,word:"revive",meaning:"[동] 되살아나다",pos:"v",syn:"restore",ant:"die",ex:"The rain revived the dying plants.",exKr:"비가 죽어가는 식물들을 살려냈다."},
+{id:1213,word:"stool",meaning:"[명] 등받이 없는 의자",pos:"n",syn:"seat",ant:"—",ex:"She sat on a high stool at the kitchen counter.",exKr:"그녀는 주방 카운터에서 높은 의자에 앉았다."},
+{id:1214,word:"hinder",meaning:"[동] 방해하다",pos:"v",syn:"obstruct",ant:"assist",ex:"Bad weather can hinder outdoor construction work.",exKr:"악천후는 야외 건설 작업을 방해할 수 있다."},
+{id:1215,word:"flattery",meaning:"[명] 아첨",pos:"n",syn:"praise",ant:"criticism",ex:"Flattery will not help you get a promotion.",exKr:"아첨은 승진에 도움이 되지 않을 것이다."},
+{id:1216,word:"virtue",meaning:"[명] 미덕",pos:"n",syn:"goodness",ant:"vice",ex:"Patience is considered a great virtue.",exKr:"인내는 훌륭한 미덕으로 여겨진다."},
+{id:1217,word:"deadline",meaning:"[명] 기한, 마감시간",pos:"n",syn:"due date",ant:"extension",ex:"The project deadline is this Friday at noon.",exKr:"프로젝트 마감일은 이번 금요일 정오이다."},
+{id:1218,word:"equator",meaning:"[명] 적도",pos:"n",syn:"midline",ant:"pole",ex:"Countries near the equator have tropical climates.",exKr:"적도 근처 나라들은 열대 기후를 가지고 있다."},
+{id:1219,word:"cognitive",meaning:"[형] 인식의",pos:"adj",syn:"mental",ant:"—",ex:"Reading enhances cognitive development in children.",exKr:"독서는 아이들의 인지 발달을 향상시킨다."},
+{id:1220,word:"motion",meaning:"[명/동] 운동, 동작을 해 보이다",pos:"n/v",syn:"movement",ant:"stillness",ex:"The slow motion of the waves was calming.",exKr:"파도의 느린 움직임이 마음을 진정시켰다."},
+{id:1221,word:"humble",meaning:"[형] 겸손한, 비천한",pos:"adj",syn:"modest",ant:"arrogant",ex:"Despite her fame, she remained very humble.",exKr:"명성에도 불구하고 그녀는 매우 겸손했다."},
+{id:1222,word:"bounce",meaning:"[동] 튀어 오르다",pos:"v",syn:"spring",ant:"fall",ex:"The ball bounced off the wall and hit the floor.",exKr:"공이 벽에서 튀어 바닥에 맞았다."},
+{id:1223,word:"imprison",meaning:"[동] 투옥하다",pos:"v",syn:"jail",ant:"free",ex:"The criminal was imprisoned for ten years.",exKr:"범죄자는 10년 동안 투옥되었다."},
+{id:1224,word:"enlist",meaning:"[동] 모집하다",pos:"v",syn:"recruit",ant:"discharge",ex:"He enlisted in the army at the age of eighteen.",exKr:"그는 18세에 군에 입대했다."},
+{id:1225,word:"hygiene",meaning:"[명] 위생, 위생학",pos:"n",syn:"cleanliness",ant:"filth",ex:"Good personal hygiene prevents the spread of disease.",exKr:"좋은 개인 위생은 질병 확산을 예방한다."},
+{id:1226,word:"upcoming",meaning:"[형] 다가오는",pos:"adj",syn:"approaching",ant:"past",ex:"The upcoming election is drawing a lot of attention.",exKr:"다가오는 선거가 많은 관심을 끌고 있다."},
+{id:1227,word:"trace",meaning:"[명/동] 자취, 추적하다",pos:"n/v",syn:"track",ant:"lose",ex:"Police traced the suspect to a nearby hotel.",exKr:"경찰은 용의자를 근처 호텔까지 추적했다."},
+{id:1228,word:"pulse",meaning:"[명] 맥박",pos:"n",syn:"heartbeat",ant:"—",ex:"The nurse checked the patient\'s pulse regularly.",exKr:"간호사가 환자의 맥박을 정기적으로 확인했다."},
+{id:1229,word:"controversy",meaning:"[명] 논쟁, 논란",pos:"n",syn:"debate",ant:"agreement",ex:"The new policy sparked a lot of controversy.",exKr:"새 정책이 많은 논란을 일으켰다."},
+{id:1230,word:"locate",meaning:"[동] 장소를 찾아내다",pos:"v",syn:"find",ant:"lose",ex:"She located the nearest pharmacy on her phone.",exKr:"그녀는 휴대폰으로 가장 가까운 약국을 찾았다."},
+{id:1231,word:"patent",meaning:"[명/형/동] 특허, 특허를 받은",pos:"n/adj/v",syn:"copyright",ant:"—",ex:"She applied for a patent on her new invention.",exKr:"그녀는 새 발명품에 대한 특허를 신청했다."},
+{id:1232,word:"lyric",meaning:"[명] 가사",pos:"n",syn:"words",ant:"—",ex:"The lyrics of the song were deeply emotional.",exKr:"노래 가사는 매우 감동적이었다."},
+{id:1233,word:"convenience",meaning:"[명] 편의, 편리",pos:"n",syn:"ease",ant:"inconvenience",ex:"Online shopping offers great convenience.",exKr:"온라인 쇼핑은 큰 편의를 제공한다."},
+{id:1234,word:"rush",meaning:"[동/명] 돌진하다, 혼잡",pos:"v/n",syn:"hurry",ant:"slow",ex:"She rushed to catch the last train.",exKr:"그녀는 막차를 타기 위해 서둘렀다."},
+{id:1235,word:"carbon",meaning:"[명] 탄소",pos:"n",syn:"element",ant:"—",ex:"Carbon dioxide is a major greenhouse gas.",exKr:"이산화탄소는 주요한 온실 가스이다."},
+{id:1236,word:"contaminate",meaning:"[동] 오염시키다, 더럽히다",pos:"v",syn:"pollute",ant:"purify",ex:"The factory contaminated the river with chemicals.",exKr:"공장이 화학 물질로 강을 오염시켰다."},
+{id:1237,word:"external",meaning:"[형] 외부의",pos:"adj",syn:"outer",ant:"internal",ex:"External factors also affect business performance.",exKr:"외부 요인도 사업 성과에 영향을 미친다."},
+{id:1238,word:"herd",meaning:"[명/동] 떼, 무리, 떼를 짓다",pos:"n/v",syn:"group",ant:"scatter",ex:"A herd of elephants crossed the river.",exKr:"코끼리 무리가 강을 건넜다."},
+{id:1239,word:"allocate",meaning:"[동] 할당하다, 배분하다",pos:"v",syn:"assign",ant:"withhold",ex:"The budget was allocated equally among departments.",exKr:"예산이 부서들 사이에 균등하게 배분되었다."},
+{id:1240,word:"gorgeous",meaning:"[형] 아주 멋진, 화려한",pos:"adj",syn:"beautiful",ant:"ugly",ex:"The sunset was absolutely gorgeous.",exKr:"일몰은 정말 아름다웠다."},
+{id:1241,word:"confess",meaning:"[동] 고백하다",pos:"v",syn:"admit",ant:"deny",ex:"He confessed to making a mistake in the report.",exKr:"그는 보고서에서 실수를 저질렀다고 고백했다."},
+{id:1242,word:"subjective",meaning:"[형] 주관적인",pos:"adj",syn:"personal",ant:"objective",ex:"Beauty is often described as subjective.",exKr:"아름다움은 종종 주관적인 것으로 묘사된다."},
+{id:1243,word:"hell",meaning:"[명] 지옥",pos:"n",syn:"underworld",ant:"heaven",ex:"The summer heat felt like hell outside.",exKr:"여름 더위는 밖에 지옥 같았다."},
+{id:1244,word:"acknowledge",meaning:"[동] 인정하다",pos:"v",syn:"admit",ant:"deny",ex:"She acknowledged that the mistake was hers.",exKr:"그녀는 실수가 자신의 것임을 인정했다."},
+{id:1245,word:"accord",meaning:"[동/명] 일치하다, 합의",pos:"v/n",syn:"agree",ant:"disagree",ex:"Both parties reached an accord on the terms.",exKr:"양측이 조건에 합의에 도달했다."},
+{id:1246,word:"immense",meaning:"[형] 엄청난",pos:"adj",syn:"enormous",ant:"tiny",ex:"She felt immense joy when she got the news.",exKr:"그녀는 소식을 듣고 엄청난 기쁨을 느꼈다."},
+{id:1247,word:"extract",meaning:"[동/명] 추출하다, 추출물",pos:"v/n",syn:"draw out",ant:"insert",ex:"She extracted the key data from the report.",exKr:"그녀는 보고서에서 핵심 데이터를 추출했다."},
+{id:1248,word:"sewage",meaning:"[명] 하수, 오물",pos:"n",syn:"waste water",ant:"clean water",ex:"Proper sewage treatment is essential for public health.",exKr:"적절한 하수 처리는 공중 보건에 필수적이다."},
+{id:1249,word:"reconciliation",meaning:"[명] 화해",pos:"n",syn:"settlement",ant:"conflict",ex:"The reconciliation between the two countries took years.",exKr:"두 나라 간의 화해는 수년이 걸렸다."},
+{id:1250,word:"amid",meaning:"[전] ~의 한가운데",pos:"prep",syn:"among",ant:"outside",ex:"She stayed calm amid all the chaos.",exKr:"그녀는 모든 혼란 속에서도 침착함을 유지했다."},
+{id:1251,word:"warrant",meaning:"[명] 보증서, 영장",pos:"n",syn:"justification",ant:"—",ex:"Police obtained a warrant to search the building.",exKr:"경찰은 건물을 수색하기 위한 영장을 받았다."},
+{id:1252,word:"complement",meaning:"[동] 보완하다",pos:"v",syn:"complete",ant:"contradict",ex:"The sauce perfectly complements the main dish.",exKr:"소스가 주요 요리를 완벽하게 보완한다."},
+{id:1253,word:"ceramic",meaning:"[명] 도자기, 요업",pos:"n",syn:"pottery",ant:"—",ex:"The artist specializes in ceramic art.",exKr:"예술가는 도자기 예술을 전문으로 한다."},
+{id:1254,word:"license",meaning:"[명/동] 면허, 면허를 주다",pos:"n/v",syn:"permit",ant:"ban",ex:"She renewed her driver\'s license online.",exKr:"그녀는 온라인으로 운전 면허를 갱신했다."},
+{id:1255,word:"emerge",meaning:"[동] 나타나다",pos:"v",syn:"appear",ant:"disappear",ex:"New evidence emerged during the investigation.",exKr:"조사 중 새로운 증거가 나타났다."},
+{id:1256,word:"halt",meaning:"[동/명] 정지시키다, 정지",pos:"v/n",syn:"stop",ant:"continue",ex:"Construction was halted due to heavy rain.",exKr:"폭우로 인해 공사가 중단되었다."},
+{id:1257,word:"ivory",meaning:"[명] 상아, 상아색",pos:"n",syn:"tusk material",ant:"—",ex:"Ivory trade is banned in many countries.",exKr:"상아 거래는 많은 나라에서 금지되어 있다."},
+{id:1258,word:"ponder",meaning:"[동] 곰곰이 생각하다",pos:"v",syn:"consider",ant:"ignore",ex:"She pondered the question for several minutes.",exKr:"그녀는 그 질문에 대해 몇 분간 곰곰이 생각했다."},
+{id:1259,word:"lottery",meaning:"[명] 복권, 추첨",pos:"n",syn:"raffle",ant:"—",ex:"She won a small amount in the national lottery.",exKr:"그녀는 국가 복권에서 소액을 당첨받았다."},
+{id:1260,word:"stroke",meaning:"[명] 타격, 뇌졸증",pos:"n",syn:"blow",ant:"—",ex:"He had a mild stroke and is recovering at home.",exKr:"그는 가벼운 뇌졸중을 겪고 집에서 회복 중이다."},
+{id:1261,word:"burglar",meaning:"[명] 강도",pos:"n",syn:"thief",ant:"—",ex:"The burglar broke into the house at midnight.",exKr:"강도가 자정에 집에 침입했다."},
+{id:1262,word:"blame",meaning:"[동/명] 비난하다, 비난",pos:"v/n",syn:"criticize",ant:"praise",ex:"Don\'t blame others for your own mistakes.",exKr:"자신의 실수에 대해 다른 사람을 탓하지 마세요."},
+{id:1263,word:"transplant",meaning:"[동] 이식하다",pos:"v",syn:"transfer",ant:"—",ex:"He received a kidney transplant last year.",exKr:"그는 작년에 신장 이식을 받았다."},
+{id:1264,word:"cluster",meaning:"[명] 무리",pos:"n",syn:"group",ant:"individual",ex:"A cluster of students gathered near the library.",exKr:"학생 무리가 도서관 근처에 모였다."},
+{id:1265,word:"borrow",meaning:"[동] 빌리다",pos:"v",syn:"lend from",ant:"lend",ex:"Can I borrow your pen for a moment?",exKr:"잠깐 펜을 빌릴 수 있을까요?"},
+{id:1266,word:"derive",meaning:"[동] 끌어내다, 비롯되다",pos:"v",syn:"obtain",ant:"—",ex:"The word derives from ancient Latin.",exKr:"그 단어는 고대 라틴어에서 유래했다."},
+{id:1267,word:"plague",meaning:"[명/동] 전염병, 괴롭히다",pos:"n/v",syn:"epidemic",ant:"cure",ex:"The plague killed millions in medieval Europe.",exKr:"전염병이 중세 유럽에서 수백만 명을 죽였다."},
+{id:1268,word:"certificate",meaning:"[명] 증명서",pos:"n",syn:"document",ant:"—",ex:"She received a certificate of completion.",exKr:"그녀는 수료 증명서를 받았다."},
+{id:1269,word:"deluxe",meaning:"[형] 호화로운",pos:"adj",syn:"luxurious",ant:"basic",ex:"They stayed in a deluxe suite at the hotel.",exKr:"그들은 호텔 디럭스 스위트에 머물렀다."},
+{id:1270,word:"convey",meaning:"[동] 나르다, 전달하다",pos:"v",syn:"communicate",ant:"—",ex:"The painting conveys a sense of peace.",exKr:"그림은 평화로운 느낌을 전달한다."},
+{id:1271,word:"depth",meaning:"[명] 깊이",pos:"n",syn:"profundity",ant:"shallowness",ex:"The depth of the lake surprised the swimmers.",exKr:"호수의 깊이가 수영하는 사람들을 놀라게 했다."},
+{id:1272,word:"evaporate",meaning:"[동] 증발하다",pos:"v",syn:"vaporize",ant:"condense",ex:"Water evaporates quickly in hot weather.",exKr:"물은 더운 날씨에 빠르게 증발한다."},
+{id:1273,word:"lame",meaning:"[형] 절름발이의, 설득력이 없는",pos:"adj",syn:"weak",ant:"strong",ex:"His lame excuse did not convince anyone.",exKr:"그의 설득력 없는 변명은 아무도 납득시키지 못했다."},
+{id:1274,word:"conduct",meaning:"[동/명] 실시하다, 행위",pos:"v/n",syn:"carry out",ant:"—",ex:"The team conducted a thorough market analysis.",exKr:"팀은 철저한 시장 분석을 실시했다."},
+{id:1275,word:"sour",meaning:"[형] 맛이 신",pos:"adj",syn:"tart",ant:"sweet",ex:"The lemon juice was very sour.",exKr:"레몬즙은 매우 시었다."},
+{id:1276,word:"repetitive",meaning:"[형] 반복성의",pos:"adj",syn:"recurring",ant:"varied",ex:"The repetitive task made her feel bored.",exKr:"반복적인 업무가 그녀를 지루하게 만들었다."},
+{id:1277,word:"oppress",meaning:"[동] 억압하다",pos:"v",syn:"dominate",ant:"liberate",ex:"The regime oppressed its citizens for decades.",exKr:"정권은 수십 년 동안 시민들을 억압했다."},
+{id:1278,word:"leftover",meaning:"[명] 남은 음식, 잔재",pos:"n",syn:"remainder",ant:"—",ex:"She packed the leftovers in a container.",exKr:"그녀는 남은 음식을 용기에 담았다."},
+{id:1279,word:"embrace",meaning:"[동] 포옹하다, 수용하다",pos:"v",syn:"hug",ant:"reject",ex:"She embraced the new challenge with enthusiasm.",exKr:"그녀는 열정으로 새로운 도전을 받아들였다."},
+{id:1280,word:"blade",meaning:"[명] 칼날",pos:"n",syn:"edge",ant:"handle",ex:"The blade of the knife was very sharp.",exKr:"칼날이 매우 날카로웠다."},
+{id:1281,word:"abundant",meaning:"[형] 풍부한",pos:"adj",syn:"plentiful",ant:"scarce",ex:"The region has abundant natural resources.",exKr:"그 지역은 풍부한 천연자원을 보유하고 있다."},
+{id:1282,word:"duplicate",meaning:"[형/동/명] 똑같은, 복사하다, 사본",pos:"adj/v/n",syn:"copy",ant:"original",ex:"She made a duplicate of the key just in case.",exKr:"그녀는 만일을 대비해 열쇠 복사본을 만들었다."},
+{id:1283,word:"remind",meaning:"[동] 상기시키다",pos:"v",syn:"recall",ant:"forget",ex:"Please remind me to call the doctor tomorrow.",exKr:"내일 의사에게 전화하도록 상기시켜 주세요."},
+{id:1284,word:"altitude",meaning:"[명] 고도",pos:"n",syn:"elevation",ant:"depth",ex:"The plane flew at an altitude of ten thousand meters.",exKr:"비행기는 고도 1만 미터로 비행했다."},
+{id:1285,word:"glimpse",meaning:"[동/명] 흘끗 보다, 흘끗 봄",pos:"v/n",syn:"glance",ant:"stare",ex:"She caught a glimpse of the deer in the forest.",exKr:"그녀는 숲속의 사슴을 잠깐 봤다."},
+{id:1286,word:"blend",meaning:"[동] 섞다",pos:"v",syn:"mix",ant:"separate",ex:"Blend all the ingredients together thoroughly.",exKr:"모든 재료를 철저히 함께 섞으세요."},
+{id:1287,word:"swell",meaning:"[동/명] 부풀다, 팽창",pos:"v/n",syn:"expand",ant:"shrink",ex:"Her ankle began to swell after the injury.",exKr:"부상 후 그녀의 발목이 부어오르기 시작했다."},
+{id:1288,word:"grief",meaning:"[명] 비탄, 큰 슬픔",pos:"n",syn:"sorrow",ant:"joy",ex:"She was overcome with grief at the loss.",exKr:"그녀는 상실로 인한 비탄에 사로잡혔다."},
+{id:1289,word:"beverage",meaning:"[명] 음료수",pos:"n",syn:"drink",ant:"—",ex:"Coffee is the most popular hot beverage worldwide.",exKr:"커피는 전 세계에서 가장 인기 있는 뜨거운 음료이다."},
+{id:1290,word:"warrior",meaning:"[명] 전사, 용사",pos:"n",syn:"fighter",ant:"coward",ex:"The warrior fought bravely in every battle.",exKr:"전사는 모든 전투에서 용감하게 싸웠다."},
+{id:1291,word:"earn",meaning:"[동] 얻다, 벌다",pos:"v",syn:"gain",ant:"lose",ex:"She earns a good salary at the new company.",exKr:"그녀는 새 회사에서 좋은 급여를 받는다."},
+{id:1292,word:"slice",meaning:"[명/동] 조각, 얇게 썰다",pos:"n/v",syn:"cut",ant:"whole",ex:"Please slice the bread thinly for sandwiches.",exKr:"샌드위치를 위해 빵을 얇게 썰어 주세요."},
+{id:1293,word:"exotic",meaning:"[형] 이국적인",pos:"adj",syn:"foreign",ant:"local",ex:"The restaurant serves exotic dishes from Africa.",exKr:"레스토랑은 아프리카의 이국적인 요리를 제공한다."},
+{id:1294,word:"arrogant",meaning:"[형] 거만한, 건방진",pos:"adj",syn:"conceited",ant:"humble",ex:"His arrogant attitude annoyed his teammates.",exKr:"그의 거만한 태도가 팀원들을 짜증나게 했다."},
+{id:1295,word:"vanish",meaning:"[동] 사라지다",pos:"v",syn:"disappear",ant:"appear",ex:"The mist vanished as the sun rose higher.",exKr:"태양이 높이 뜨면서 안개가 사라졌다."},
+{id:1296,word:"rational",meaning:"[형] 이성적인, 합리적인",pos:"adj",syn:"logical",ant:"irrational",ex:"Make rational decisions based on the available facts.",exKr:"이용 가능한 사실에 기반하여 합리적인 결정을 내리세요."},
+{id:1297,word:"predominant",meaning:"[형] 우세한, 두드러진",pos:"adj",syn:"dominant",ant:"minor",ex:"English is the predominant language in business.",exKr:"영어는 비즈니스에서 지배적인 언어이다."},
+{id:1298,word:"cozy",meaning:"[형] 안락한, 아늑한",pos:"adj",syn:"comfortable",ant:"uncomfortable",ex:"The cabin was small but very cozy inside.",exKr:"오두막은 작았지만 안에서 매우 아늑했다."},
+{id:1299,word:"broker",meaning:"[명/동] 중개인, 중개하다",pos:"n/v",syn:"agent",ant:"—",ex:"A real estate broker helped them find a home.",exKr:"부동산 중개인이 그들이 집을 찾는 것을 도왔다."},
+{id:1300,word:"auction",meaning:"[명/동] 경매, 경매로 팔다",pos:"n/v",syn:"bid",ant:"—",ex:"The painting was sold at auction for a million dollars.",exKr:"그림이 경매에서 100만 달러에 팔렸다."},
+{id:1301,word:"obsess",meaning:"[동] 사로잡다, 강박 관념을 갖다",pos:"v",syn:"fixate",ant:"ignore",ex:"She was obsessed with getting perfect grades.",exKr:"그녀는 완벽한 성적을 받는 것에 사로잡혔다."},
+{id:1302,word:"feed",meaning:"[동] 밥을 주다, 먹이를 주다",pos:"v",syn:"nourish",ant:"starve",ex:"She feeds her cat twice a day.",exKr:"그녀는 하루에 두 번 고양이에게 먹이를 준다."},
+{id:1303,word:"outbreak",meaning:"[명] 발발",pos:"n",syn:"eruption",ant:"end",ex:"The outbreak of the virus spread rapidly worldwide.",exKr:"바이러스 발발이 전 세계로 빠르게 확산되었다."},
+{id:1304,word:"invent",meaning:"[동] 발명하다",pos:"v",syn:"create",ant:"destroy",ex:"Thomas Edison invented the lightbulb.",exKr:"토머스 에디슨이 전구를 발명했다."},
+{id:1305,word:"pioneer",meaning:"[명/동] 개척자, 개척하다",pos:"n/v",syn:"innovator",ant:"follower",ex:"She was a pioneer in the field of robotics.",exKr:"그녀는 로봇공학 분야의 개척자였다."},
+{id:1306,word:"assert",meaning:"[동] 주장하다",pos:"v",syn:"claim",ant:"deny",ex:"He asserted his rights in front of the court.",exKr:"그는 법정 앞에서 자신의 권리를 주장했다."},
+{id:1307,word:"undo",meaning:"[동] 풀다, 원상태로 돌리다",pos:"v",syn:"reverse",ant:"do",ex:"She tried to undo the damage caused by the mistake.",exKr:"그녀는 실수로 인한 피해를 원상태로 돌리려 했다."},
+{id:1308,word:"bouquet",meaning:"[명] 꽃다발",pos:"n",syn:"arrangement",ant:"—",ex:"He gave her a bouquet of red roses.",exKr:"그는 그녀에게 빨간 장미 꽃다발을 줬다."},
+{id:1309,word:"elaborate",meaning:"[형] 정교한",pos:"adj",syn:"detailed",ant:"simple",ex:"She gave an elaborate explanation of her project.",exKr:"그녀는 프로젝트에 대한 정교한 설명을 했다."},
+{id:1310,word:"toss",meaning:"[동/명] 던지다, 던지기",pos:"v/n",syn:"throw",ant:"catch",ex:"He tossed the keys to his colleague.",exKr:"그는 동료에게 열쇠를 던졌다."},
+{id:1311,word:"retain",meaning:"[동] 보유하다",pos:"v",syn:"keep",ant:"lose",ex:"She was able to retain all the key information.",exKr:"그녀는 모든 핵심 정보를 보유할 수 있었다."},
+{id:1312,word:"radioactive",meaning:"[형] 방사능의",pos:"adj",syn:"nuclear",ant:"safe",ex:"Radioactive materials must be handled with care.",exKr:"방사성 물질은 주의 깊게 다루어야 한다."},
+{id:1313,word:"buildup",meaning:"[명] 축적",pos:"n",syn:"accumulation",ant:"decrease",ex:"There was a buildup of traffic near the tunnel.",exKr:"터널 근처에 교통 체증이 쌓였다."},
+{id:1314,word:"machinery",meaning:"[명] 기계",pos:"n",syn:"equipment",ant:"—",ex:"The new machinery increased factory production.",exKr:"새 기계가 공장 생산을 늘렸다."},
+{id:1315,word:"passerby",meaning:"[명] 통행인",pos:"n",syn:"pedestrian",ant:"—",ex:"A passerby helped the injured man on the street.",exKr:"통행인이 길에서 부상당한 사람을 도왔다."},
+{id:1316,word:"auditorium",meaning:"[명] 강당",pos:"n",syn:"hall",ant:"—",ex:"The ceremony was held in the school auditorium.",exKr:"행사가 학교 강당에서 열렸다."},
+{id:1317,word:"lay",meaning:"[동] 놓다, 알을 낳다",pos:"v",syn:"place",ant:"lift",ex:"She laid the book carefully on the table.",exKr:"그녀는 책을 조심스럽게 테이블 위에 놓았다."},
+{id:1318,word:"neglect",meaning:"[동/명] 무시하다, 소홀",pos:"v/n",syn:"ignore",ant:"care",ex:"Don\'t neglect your health in busy times.",exKr:"바쁜 시간에도 건강을 소홀히 하지 마세요."},
+{id:1319,word:"feedback",meaning:"[명] 피드백",pos:"n",syn:"response",ant:"—",ex:"She gave detailed feedback on the presentation.",exKr:"그녀는 발표에 대한 자세한 피드백을 줬다."},
+{id:1320,word:"promote",meaning:"[동] 증진하다, 홍보하다",pos:"v",syn:"advance",ant:"hinder",ex:"The campaign promotes healthy eating habits.",exKr:"캠페인은 건강한 식습관을 증진한다."},
+{id:1321,word:"impair",meaning:"[동] 손상시키다",pos:"v",syn:"damage",ant:"improve",ex:"Lack of sleep can impair your concentration.",exKr:"수면 부족은 집중력을 손상시킬 수 있다."},
+{id:1322,word:"metaphor",meaning:"[명] 은유",pos:"n",syn:"figure of speech",ant:"literal",ex:"Life is often described using the metaphor of a journey.",exKr:"삶은 종종 여정이라는 은유로 묘사된다."},
+{id:1323,word:"dispense",meaning:"[동] 분배하다, 나누어 주다",pos:"v",syn:"distribute",ant:"collect",ex:"The machine dispenses water automatically.",exKr:"기계가 자동으로 물을 분배한다."},
+{id:1324,word:"bruise",meaning:"[명] 멍, 타박상",pos:"n",syn:"contusion",ant:"—",ex:"She had a large bruise on her knee after falling.",exKr:"넘어진 후 무릎에 큰 멍이 생겼다."},
+{id:1325,word:"attorney",meaning:"[명] 변호사, 대리인",pos:"n",syn:"lawyer",ant:"—",ex:"She hired an attorney to represent her in court.",exKr:"그녀는 법원에서 그녀를 대리할 변호사를 고용했다."},
+{id:1326,word:"framework",meaning:"[명] 뼈대, 틀, 체제",pos:"n",syn:"structure",ant:"—",ex:"The new policy framework was introduced this year.",exKr:"새 정책 체제가 올해 도입되었다."},
+{id:1327,word:"heredity",meaning:"[명] 유전",pos:"n",syn:"genetics",ant:"environment",ex:"Eye color is determined by heredity.",exKr:"눈 색깔은 유전에 의해 결정된다."},
+{id:1328,word:"naive",meaning:"[형] 순진한",pos:"adj",syn:"innocent",ant:"worldly",ex:"She was naive enough to believe every word.",exKr:"그녀는 모든 말을 믿을 만큼 순진했다."},
+{id:1329,word:"shed",meaning:"[동] 떨구다, 흘리다",pos:"v",syn:"drop",ant:"keep",ex:"The tree sheds its leaves every autumn.",exKr:"나무는 매 가을 잎을 떨군다."},
+{id:1330,word:"metropolitan",meaning:"[형] 대도시의",pos:"adj",syn:"urban",ant:"rural",ex:"She moved to a metropolitan area for work.",exKr:"그녀는 일을 위해 대도시 지역으로 이사했다."},
+{id:1331,word:"shield",meaning:"[명/동] 방패, 보호하다",pos:"n/v",syn:"protect",ant:"expose",ex:"A helmet shields your head from injury.",exKr:"헬멧은 부상으로부터 머리를 보호한다."},
+{id:1332,word:"induce",meaning:"[동] 유도하다, 설득하여 ~시키다",pos:"v",syn:"persuade",ant:"deter",ex:"The warm milk induced sleep naturally.",exKr:"따뜻한 우유가 자연스럽게 잠을 유도했다."},
+{id:1333,word:"bazaar",meaning:"[명] 시장, 바자",pos:"n",syn:"market",ant:"—",ex:"They bought spices at the local bazaar.",exKr:"그들은 지역 시장에서 향신료를 샀다."},
+{id:1334,word:"expel",meaning:"[동] 추방하다",pos:"v",syn:"banish",ant:"admit",ex:"The student was expelled for breaking the rules.",exKr:"학생은 규칙을 어겨 퇴학 처분을 받았다."},
+{id:1335,word:"plow",meaning:"[명/동] 쟁기, 갈다",pos:"n/v",syn:"till",ant:"—",ex:"Farmers use a plow to prepare the soil.",exKr:"농부들은 토양을 준비하기 위해 쟁기를 사용한다."},
+{id:1336,word:"prolong",meaning:"[동] 연장하다",pos:"v",syn:"extend",ant:"shorten",ex:"He prolonged the meeting unnecessarily.",exKr:"그는 불필요하게 회의를 연장했다."},
+{id:1337,word:"fluent",meaning:"[형] 유창한",pos:"adj",syn:"articulate",ant:"hesitant",ex:"She is fluent in four languages.",exKr:"그녀는 4개 언어에 유창하다."},
+{id:1338,word:"margin",meaning:"[명] 가장자리",pos:"n",syn:"edge",ant:"center",ex:"Write your notes in the margin of the page.",exKr:"페이지 여백에 메모를 작성하세요."},
+{id:1339,word:"ecology",meaning:"[명] 생태학, 생태",pos:"n",syn:"environment",ant:"—",ex:"She is passionate about protecting ecology.",exKr:"그녀는 생태 보호에 열정적이다."},
+{id:1340,word:"interior",meaning:"[명/형] 내부, 내부의",pos:"n/adj",syn:"inside",ant:"exterior",ex:"The interior of the café was beautifully decorated.",exKr:"카페 내부가 아름답게 장식되었다."},
+{id:1341,word:"ornament",meaning:"[명/동] 장식, 장식하다",pos:"n/v",syn:"decoration",ant:"—",ex:"The Christmas tree was covered in ornaments.",exKr:"크리스마스 트리가 장식품으로 가득했다."},
+{id:1342,word:"separate",meaning:"[동] 분리하다",pos:"v",syn:"divide",ant:"unite",ex:"She separated the laundry by color.",exKr:"그녀는 세탁물을 색깔별로 분리했다."},
+{id:1343,word:"ripe",meaning:"[형] 익은",pos:"adj",syn:"mature",ant:"unripe",ex:"The tomatoes are perfectly ripe for picking.",exKr:"토마토가 수확하기 딱 알맞게 익었다."},
+{id:1344,word:"vibrate",meaning:"[동] 진동하다, 흔들다",pos:"v",syn:"shake",ant:"still",ex:"The phone vibrated on the desk.",exKr:"책상 위에서 전화기가 진동했다."},
+{id:1345,word:"urgent",meaning:"[형] 긴급한",pos:"adj",syn:"critical",ant:"unimportant",ex:"There is an urgent need to find a solution.",exKr:"해결책을 찾는 것이 긴급하게 필요하다."},
+{id:1346,word:"speculate",meaning:"[동] 사색하다, 투기하다",pos:"v",syn:"theorize",ant:"—",ex:"Analysts speculate that prices will rise.",exKr:"분석가들은 가격이 오를 것이라고 추측한다."},
+{id:1347,word:"epidemic",meaning:"[명] 전염병",pos:"n",syn:"outbreak",ant:"health",ex:"The flu epidemic spread through the school.",exKr:"독감 유행병이 학교를 통해 퍼졌다."},
+{id:1348,word:"precede",meaning:"[동] ~에 앞서다",pos:"v",syn:"come before",ant:"follow",ex:"A press conference will precede the launch.",exKr:"출시에 앞서 기자회견이 있을 것이다."},
+{id:1349,word:"breathtaking",meaning:"[형] 숨막히는",pos:"adj",syn:"stunning",ant:"ordinary",ex:"The view from the mountain was breathtaking.",exKr:"산에서의 경치는 숨막히게 아름다웠다."},
+{id:1350,word:"portfolio",meaning:"[명] 포트폴리오",pos:"n",syn:"collection",ant:"—",ex:"She presented her design portfolio at the interview.",exKr:"그녀는 면접에서 디자인 포트폴리오를 발표했다."},
+{id:1351,word:"beware",meaning:"[동] 주의하다",pos:"v",syn:"caution",ant:"—",ex:"Beware of slippery floors after mopping.",exKr:"청소 후 미끄러운 바닥에 주의하세요."},
+{id:1352,word:"handcuff",meaning:"[명] 수갑",pos:"n",syn:"restraint",ant:"—",ex:"The officer put handcuffs on the suspect.",exKr:"경찰관이 용의자에게 수갑을 채웠다."},
+{id:1353,word:"overturn",meaning:"[동/명] 전복시키다, 전복",pos:"v/n",syn:"reverse",ant:"maintain",ex:"The court overturned the original verdict.",exKr:"법원이 원래 판결을 뒤집었다."},
+{id:1354,word:"pregnant",meaning:"[형] 임신한",pos:"adj",syn:"expecting",ant:"—",ex:"She was three months pregnant at the time.",exKr:"그 당시 그녀는 임신 3개월이었다."},
+{id:1355,word:"intelligence",meaning:"[명] 지능",pos:"n",syn:"intellect",ant:"ignorance",ex:"Her intelligence and hard work led to her success.",exKr:"그녀의 지능과 노력이 성공으로 이어졌다."},
+{id:1356,word:"adapt",meaning:"[동] 적응시키다",pos:"v",syn:"adjust",ant:"resist",ex:"She adapted quickly to life in a new city.",exKr:"그녀는 새로운 도시에서의 생활에 빠르게 적응했다."},
+{id:1357,word:"settle",meaning:"[동] 정착하다",pos:"v",syn:"establish",ant:"leave",ex:"They settled in the countryside after retirement.",exKr:"그들은 은퇴 후 시골에 정착했다."},
+{id:1358,word:"assassinate",meaning:"[동] 암살하다",pos:"v",syn:"murder",ant:"protect",ex:"The president was nearly assassinated.",exKr:"대통령이 거의 암살될 뻔했다."},
+{id:1359,word:"vapor",meaning:"[명] 증기",pos:"n",syn:"steam",ant:"—",ex:"The vapor from the hot spring was visible.",exKr:"온천에서 나오는 증기가 보였다."},
+{id:1360,word:"tuition",meaning:"[명] 수업료",pos:"n",syn:"fee",ant:"—",ex:"University tuition has increased every year.",exKr:"대학 등록금이 매년 증가했다."},
+{id:1361,word:"literature",meaning:"[명] 문학",pos:"n",syn:"writing",ant:"—",ex:"She majored in English literature at university.",exKr:"그녀는 대학에서 영문학을 전공했다."},
+{id:1362,word:"loop",meaning:"[명/동] 고리, 고리로 만들다",pos:"n/v",syn:"circle",ant:"—",ex:"She looped the string around the package.",exKr:"그녀는 소포 주위에 끈을 고리로 만들었다."},
+{id:1363,word:"quote",meaning:"[동/명] 인용하다, 인용구",pos:"v/n",syn:"cite",ant:"—",ex:"She quoted a famous line from the book.",exKr:"그녀는 책에서 유명한 구절을 인용했다."},
+{id:1364,word:"inhale",meaning:"[동] 들이쉬다, 흡입하다",pos:"v",syn:"breathe in",ant:"exhale",ex:"Inhale deeply and hold your breath for five seconds.",exKr:"깊이 들이쉬고 5초 동안 숨을 참으세요."},
+{id:1365,word:"prospect",meaning:"[명] 전망, 가능성",pos:"n",syn:"outlook",ant:"—",ex:"The job offers excellent career prospects.",exKr:"그 직업은 뛰어난 커리어 전망을 제공한다."},
+{id:1366,word:"anchor",meaning:"[명] 닻, 앵커",pos:"n",syn:"support",ant:"—",ex:"The anchor kept the ship steady in the storm.",exKr:"닻이 폭풍 속에서 배를 안정적으로 유지했다."},
+{id:1367,word:"reference",meaning:"[명] 참고, 언급",pos:"n",syn:"citation",ant:"—",ex:"Please list your references at the end of the report.",exKr:"보고서 끝에 참고 자료를 나열해 주세요."},
+{id:1368,word:"compound",meaning:"[동/명/형] 혼합하다, 혼합물, 합성의",pos:"v/n/adj",syn:"mixture",ant:"—",ex:"The medicine is a compound of several chemicals.",exKr:"그 약은 여러 화학 물질의 혼합물이다."},
+{id:1369,word:"withstand",meaning:"[동] 견디다, 버티다",pos:"v",syn:"endure",ant:"collapse",ex:"The bridge was built to withstand earthquakes.",exKr:"다리는 지진을 견딜 수 있도록 지어졌다."},
+{id:1370,word:"implement",meaning:"[동/명] 실행하다, 도구",pos:"v/n",syn:"execute",ant:"plan",ex:"The new policy will be implemented next month.",exKr:"새 정책이 다음 달에 시행될 것이다."},
+{id:1371,word:"anonymous",meaning:"[형] 익명의",pos:"adj",syn:"unnamed",ant:"known",ex:"The donation was made by an anonymous donor.",exKr:"기부는 익명의 기부자에 의해 이루어졌다."},
+{id:1372,word:"collide",meaning:"[동] 충돌하다",pos:"v",syn:"crash",ant:"avoid",ex:"Two vehicles collided at the intersection.",exKr:"두 차량이 교차로에서 충돌했다."},
+{id:1373,word:"memorial",meaning:"[명] 기념물",pos:"n",syn:"monument",ant:"—",ex:"A memorial was built to honor the soldiers.",exKr:"군인들을 기리기 위한 기념물이 세워졌다."},
+{id:1374,word:"vacant",meaning:"[형] 비어 있는",pos:"adj",syn:"empty",ant:"occupied",ex:"The vacant building was sold last month.",exKr:"빈 건물이 지난달에 팔렸다."},
+{id:1375,word:"technical",meaning:"[형] 기술의",pos:"adj",syn:"technological",ant:"—",ex:"She has strong technical skills in programming.",exKr:"그녀는 프로그래밍에서 강한 기술 능력을 가지고 있다."},
+{id:1376,word:"summon",meaning:"[동] 소환하다",pos:"v",syn:"call",ant:"dismiss",ex:"The manager summoned the team for an urgent meeting.",exKr:"관리자가 긴급 회의를 위해 팀을 소집했다."},
+{id:1377,word:"orchard",meaning:"[명] 과수원",pos:"n",syn:"fruit garden",ant:"—",ex:"They picked fresh apples from the orchard.",exKr:"그들은 과수원에서 신선한 사과를 땄다."},
+{id:1378,word:"proportion",meaning:"[명] 비율, 부분",pos:"n",syn:"ratio",ant:"whole",ex:"A large proportion of the budget goes to education.",exKr:"예산의 큰 비율이 교육에 들어간다."},
+{id:1379,word:"antibiotic",meaning:"[명] 항생 물질",pos:"n",syn:"medicine",ant:"—",ex:"The doctor prescribed antibiotics for the infection.",exKr:"의사는 감염에 항생제를 처방했다."},
+{id:1380,word:"overtake",meaning:"[동] 따라잡다",pos:"v",syn:"surpass",ant:"fall behind",ex:"China has overtaken many countries in manufacturing.",exKr:"중국은 제조업에서 많은 나라를 앞질렀다."},
+{id:1381,word:"resemble",meaning:"[동] ~와 닮다",pos:"v",syn:"look like",ant:"differ",ex:"She resembles her mother in many ways.",exKr:"그녀는 여러 면에서 어머니를 닮았다."},
+{id:1382,word:"wander",meaning:"[동] 정처없이 돌아다니다",pos:"v",syn:"roam",ant:"stay",ex:"He wandered through the streets of the old city.",exKr:"그는 구시가지의 거리를 정처없이 돌아다녔다."},
+{id:1383,word:"compassion",meaning:"[명] 동정",pos:"n",syn:"sympathy",ant:"cruelty",ex:"She showed great compassion toward the victims.",exKr:"그녀는 피해자들에게 큰 동정심을 보였다."},
+{id:1384,word:"preoccupation",meaning:"[명] 몰두, 집착",pos:"n",syn:"obsession",ant:"indifference",ex:"His preoccupation with work affected his health.",exKr:"일에 대한 그의 몰두가 건강에 영향을 미쳤다."},
+{id:1385,word:"paste",meaning:"[동/명] 풀로 붙이다, 풀",pos:"v/n",syn:"glue",ant:"—",ex:"She pasted the photos into the album.",exKr:"그녀는 앨범에 사진을 붙였다."},
+{id:1386,word:"provoke",meaning:"[동] 선동하다, 자극하다",pos:"v",syn:"trigger",ant:"calm",ex:"His comments provoked a strong reaction.",exKr:"그의 발언이 강한 반응을 유발했다."},
+{id:1387,word:"wicked",meaning:"[형] 사악한, 심술궂은",pos:"adj",syn:"evil",ant:"kind",ex:"The wicked witch cast a spell on the village.",exKr:"사악한 마녀가 마을에 주문을 걸었다."},
+{id:1388,word:"sprain",meaning:"[동] 삐다",pos:"v",syn:"twist",ant:"—",ex:"She sprained her ankle during the soccer game.",exKr:"그녀는 축구 경기 중 발목을 삐었다."},
+{id:1389,word:"propaganda",meaning:"[명] 선전",pos:"n",syn:"promotion",ant:"—",ex:"The government used propaganda to influence opinion.",exKr:"정부는 여론을 조종하기 위해 선전을 사용했다."},
+{id:1390,word:"consistent",meaning:"[형] 일관된",pos:"adj",syn:"steady",ant:"inconsistent",ex:"She has delivered consistent results all year.",exKr:"그녀는 1년 내내 일관된 결과를 냈다."},
+{id:1391,word:"disrupt",meaning:"[동] 붕괴시키다",pos:"v",syn:"disturb",ant:"stabilize",ex:"The storm disrupted travel across the region.",exKr:"폭풍이 그 지역의 이동을 방해했다."},
+{id:1392,word:"solitary",meaning:"[형] 혼자의, 고립된",pos:"adj",syn:"lonely",ant:"social",ex:"He lived a solitary life in the mountains.",exKr:"그는 산속에서 고독한 삶을 살았다."},
+{id:1393,word:"bury",meaning:"[동] 땅에 묻다",pos:"v",syn:"inter",ant:"dig",ex:"The dog buried the bone in the backyard.",exKr:"개가 뒷마당에 뼈를 묻었다."},
+{id:1394,word:"rust",meaning:"[명/동] 녹, 녹이 슬다",pos:"n/v",syn:"corrosion",ant:"shine",ex:"The old gate was covered in rust.",exKr:"오래된 문이 녹으로 덮여 있었다."},
+{id:1395,word:"discuss",meaning:"[동] 토론하다",pos:"v",syn:"debate",ant:"—",ex:"Let\'s discuss the plan at the next meeting.",exKr:"다음 회의에서 계획을 토론해 봅시다."},
+{id:1396,word:"referee",meaning:"[명] 심판",pos:"n",syn:"judge",ant:"—",ex:"The referee made a controversial decision.",exKr:"심판이 논란이 많은 결정을 내렸다."},
+{id:1397,word:"sector",meaning:"[명] 분야, 지역",pos:"n",syn:"field",ant:"—",ex:"The technology sector is growing rapidly.",exKr:"기술 분야가 빠르게 성장하고 있다."},
+{id:1398,word:"boost",meaning:"[동/명] 밀어올리다, 상승",pos:"v/n",syn:"increase",ant:"decrease",ex:"The new campaign boosted sales significantly.",exKr:"새 캠페인이 매출을 크게 끌어올렸다."},
+{id:1399,word:"gymnastics",meaning:"[명] 체조",pos:"n",syn:"athletics",ant:"—",ex:"She trains for gymnastics five days a week.",exKr:"그녀는 일주일에 5일 체조 훈련을 한다."},
+{id:1400,word:"gross",meaning:"[형/명] 총합의, 총합",pos:"adj/n",syn:"total",ant:"net",ex:"The gross income includes all earnings before taxes.",exKr:"총 소득에는 세금 공제 전 모든 수입이 포함된다."},
+{id:1401,word:"last",meaning:"[형] 마지막, 지난",pos:"adj",syn:"final",ant:"first",ex:"She was the last to arrive at the party.",exKr:"그녀는 파티에 마지막으로 도착했다."},
+{id:1402,word:"tariff",meaning:"[명] 관세, 운임표",pos:"n",syn:"duty",ant:"—",ex:"New tariffs were imposed on imported goods.",exKr:"수입품에 새로운 관세가 부과되었다."},
+{id:1403,word:"beloved",meaning:"[형] 총애받는, 사랑하는",pos:"adj",syn:"cherished",ant:"hated",ex:"The beloved teacher retired after thirty years.",exKr:"사랑받는 선생님이 30년 후 은퇴했다."},
+{id:1404,word:"lyric",meaning:"[명] 가사",pos:"n",syn:"words",ant:"—",ex:"The artist wrote all the lyrics herself.",exKr:"가수는 모든 가사를 직접 썼다."},
+{id:1405,word:"yeast",meaning:"[명] 이스트, 효모",pos:"n",syn:"leaven",ant:"—",ex:"Yeast makes bread rise when baking.",exKr:"이스트는 빵을 구울 때 부풀게 만든다."},
+{id:1406,word:"skyscraper",meaning:"[명] 고층건물",pos:"n",syn:"tower",ant:"cottage",ex:"The skyline was dominated by tall skyscrapers.",exKr:"스카이라인이 높은 고층 건물들로 가득했다."},
+{id:1407,word:"inquire",meaning:"[동] 묻다",pos:"v",syn:"ask",ant:"answer",ex:"She inquired about the job opening at the office.",exKr:"그녀는 사무실에 채용 공고에 대해 문의했다."},
+{id:1408,word:"spade",meaning:"[명] 삽, 스페이드",pos:"n",syn:"shovel",ant:"—",ex:"He dug the garden with a spade.",exKr:"그는 삽으로 정원을 팠다."},
+{id:1409,word:"vacuum",meaning:"[명] 진공, 공백",pos:"n",syn:"emptiness",ant:"fullness",ex:"A vacuum cleaner removes dust efficiently.",exKr:"진공청소기는 먼지를 효율적으로 제거한다."},
+{id:1410,word:"migrate",meaning:"[동] 이주하다, 이동하다",pos:"v",syn:"move",ant:"stay",ex:"Birds migrate south in winter to find warmth.",exKr:"새들은 따뜻함을 찾아 겨울에 남쪽으로 이동한다."},
+{id:1411,word:"spectacle",meaning:"[명] 구경거리, 장관",pos:"n",syn:"sight",ant:"—",ex:"The fireworks display was a magnificent spectacle.",exKr:"불꽃놀이는 장엄한 장관이었다."},
+{id:1412,word:"surplus",meaning:"[명/형] 여분, 나머지의",pos:"n/adj",syn:"excess",ant:"shortage",ex:"The country exported its food surplus.",exKr:"그 나라는 식품 잉여분을 수출했다."},
+{id:1413,word:"simulate",meaning:"[동] 흉내내다, 모의 실험하다",pos:"v",syn:"imitate",ant:"—",ex:"The software simulates a real business environment.",exKr:"소프트웨어는 실제 비즈니스 환경을 시뮬레이션한다."},
+{id:1414,word:"integration",meaning:"[명] 통합",pos:"n",syn:"unification",ant:"separation",ex:"Integration of the two systems took six months.",exKr:"두 시스템의 통합은 6개월이 걸렸다."},
+{id:1415,word:"hypothesis",meaning:"[명] 가설, 가정",pos:"n",syn:"theory",ant:"fact",ex:"The scientist tested the hypothesis in the lab.",exKr:"과학자는 실험실에서 가설을 검증했다."},
+{id:1416,word:"affirm",meaning:"[동] 단언하다",pos:"v",syn:"confirm",ant:"deny",ex:"She affirmed her commitment to the project.",exKr:"그녀는 프로젝트에 대한 헌신을 단언했다."},
+{id:1417,word:"fortress",meaning:"[명] 요새",pos:"n",syn:"stronghold",ant:"—",ex:"The ancient fortress overlooked the entire valley.",exKr:"고대 요새가 계곡 전체를 내려다봤다."},
+{id:1418,word:"reed",meaning:"[명] 갈대",pos:"n",syn:"plant",ant:"—",ex:"Reeds grew along the edge of the lake.",exKr:"호수 가장자리를 따라 갈대가 자랐다."},
+{id:1419,word:"cue",meaning:"[명/동] 신호, 신호를 주다",pos:"n/v",syn:"signal",ant:"—",ex:"The stage manager gave the actor a cue.",exKr:"무대 감독이 배우에게 신호를 줬다."},
+{id:1420,word:"mole",meaning:"[명] 반점, 두더지",pos:"n",syn:"spot",ant:"—",ex:"She has a small mole on her cheek.",exKr:"그녀는 뺨에 작은 반점이 있다."},
+{id:1421,word:"divide",meaning:"[동] 나누다",pos:"v",syn:"split",ant:"unite",ex:"She divided the cake equally among the children.",exKr:"그녀는 아이들 사이에 케이크를 균등하게 나눴다."},
+{id:1422,word:"inborn",meaning:"[형] 타고난",pos:"adj",syn:"innate",ant:"learned",ex:"She has an inborn talent for music.",exKr:"그녀는 음악에 타고난 재능이 있다."},
+{id:1423,word:"overlap",meaning:"[동] 겹치다, 중복되다",pos:"v",syn:"intersect",ant:"separate",ex:"The two programs overlap in content slightly.",exKr:"두 프로그램은 내용에서 약간 겹친다."},
+{id:1424,word:"fatigue",meaning:"[명] 피곤",pos:"n",syn:"tiredness",ant:"energy",ex:"Fatigue can affect concentration and performance.",exKr:"피로는 집중력과 수행능력에 영향을 줄 수 있다."},
+{id:1425,word:"clone",meaning:"[명/동] 복제, 복제하다",pos:"n/v",syn:"copy",ant:"original",ex:"Scientists cloned the first sheep in 1996.",exKr:"과학자들은 1996년에 최초의 양을 복제했다."},
+{id:1426,word:"peel",meaning:"[동] 껍질을 벗기다",pos:"v",syn:"strip",ant:"—",ex:"Peel the apple before cutting it into slices.",exKr:"사과를 썰기 전에 껍질을 벗기세요."},
+{id:1427,word:"ease",meaning:"[명/동] 쉬움, 편하게 하다",pos:"n/v",syn:"comfort",ant:"difficulty",ex:"The new app eases the booking process greatly.",exKr:"새 앱은 예약 과정을 크게 편리하게 한다."},
+{id:1428,word:"overcome",meaning:"[동] 극복하다",pos:"v",syn:"conquer",ant:"surrender",ex:"She overcame many obstacles to succeed.",exKr:"그녀는 성공하기 위해 많은 장애물을 극복했다."},
+{id:1429,word:"fund",meaning:"[명] 자금",pos:"n",syn:"capital",ant:"—",ex:"The charity fund raised over a million dollars.",exKr:"자선 기금이 100만 달러 이상을 모금했다."},
+{id:1430,word:"bias",meaning:"[명] 편견, 선입견",pos:"n",syn:"prejudice",ant:"fairness",ex:"Media bias can influence public opinion greatly.",exKr:"미디어 편향은 여론에 크게 영향을 줄 수 있다."},
+{id:1431,word:"vaccine",meaning:"[명] 백신",pos:"n",syn:"immunization",ant:"—",ex:"The vaccine was developed in record time.",exKr:"백신이 기록적인 시간에 개발되었다."},
+{id:1432,word:"tread",meaning:"[동/명] 밟다, 밟기",pos:"v/n",syn:"step",ant:"—",ex:"Be careful where you tread on the wet floor.",exKr:"젖은 바닥에서 어디를 밟는지 조심하세요."},
+{id:1433,word:"vomit",meaning:"[동/명] 구토하다, 구토",pos:"v/n",syn:"throw up",ant:"—",ex:"She felt sick and began to vomit.",exKr:"그녀는 몸이 좋지 않아 구토하기 시작했다."},
+{id:1434,word:"prophecy",meaning:"[명] 예언",pos:"n",syn:"prediction",ant:"—",ex:"The ancient prophecy came true after centuries.",exKr:"고대 예언이 수 세기 후에 실현되었다."},
+{id:1435,word:"correspond",meaning:"[동] 일치하다, 편지를 주고받다",pos:"v",syn:"match",ant:"differ",ex:"His actions did not correspond to his words.",exKr:"그의 행동이 그의 말과 일치하지 않았다."},
+{id:1436,word:"cling",meaning:"[동] 꼭 붙잡다, 달라붙다",pos:"v",syn:"hold on",ant:"release",ex:"She clung to her umbrella in the strong wind.",exKr:"그녀는 강한 바람 속에서 우산을 꼭 붙잡았다."},
+{id:1437,word:"mutation",meaning:"[명] 돌연변이, 변형",pos:"n",syn:"change",ant:"—",ex:"A genetic mutation caused the rare disease.",exKr:"유전적 돌연변이가 희귀 질환을 일으켰다."},
+{id:1438,word:"obscure",meaning:"[형/동] 모호한, 모호하게 하다",pos:"adj/v",syn:"vague",ant:"clear",ex:"The meaning of the ancient text was obscure.",exKr:"고대 텍스트의 의미가 모호했다."},
+{id:1439,word:"tyrant",meaning:"[명] 폭군",pos:"n",syn:"dictator",ant:"liberator",ex:"The tyrant ruled through fear and punishment.",exKr:"폭군은 두려움과 처벌로 통치했다."},
+{id:1440,word:"odd",meaning:"[형] 이상한, 홀수의",pos:"adj",syn:"strange",ant:"normal",ex:"It was odd that she did not reply to emails.",exKr:"그녀가 이메일에 답하지 않은 것은 이상했다."},
+{id:1441,word:"intriguing",meaning:"[형] 아주 흥미로운",pos:"adj",syn:"fascinating",ant:"boring",ex:"The documentary was incredibly intriguing.",exKr:"그 다큐멘터리는 믿기 어려울 만큼 흥미로웠다."},
+{id:1442,word:"restrain",meaning:"[동] 억제하다, 제지하다",pos:"v",syn:"hold back",ant:"release",ex:"She restrained herself from saying something rude.",exKr:"그녀는 무례한 말을 하지 않으려고 자제했다."},
+{id:1443,word:"bundle",meaning:"[명] 묶음",pos:"n",syn:"group",ant:"individual",ex:"She carried a bundle of newspapers under her arm.",exKr:"그녀는 팔 아래에 신문 묶음을 들고 있었다."},
+{id:1444,word:"enclose",meaning:"[동] 동봉하다, 둘러싸다",pos:"v",syn:"surround",ant:"expose",ex:"Please enclose your resume with the application.",exKr:"지원서에 이력서를 동봉해 주세요."},
+{id:1445,word:"insert",meaning:"[동] 삽입하다, 덧붙이다",pos:"v",syn:"put in",ant:"remove",ex:"Insert the coin into the machine to start.",exKr:"시작하려면 동전을 기계에 넣으세요."},
+{id:1446,word:"keen",meaning:"[형] 예민한, 열망하는",pos:"adj",syn:"eager",ant:"indifferent",ex:"She was keen to learn everything about the job.",exKr:"그녀는 직업에 대해 모든 것을 배우고 싶어 했다."},
+{id:1447,word:"constrict",meaning:"[동] 수축시키다",pos:"v",syn:"tighten",ant:"expand",ex:"The cold temperature caused the pipes to constrict.",exKr:"추운 온도가 파이프를 수축시켰다."},
+{id:1448,word:"aid",meaning:"[명/동] 도움, 지원",pos:"n/v",syn:"help",ant:"hinder",ex:"International aid was sent to the disaster zone.",exKr:"국제 지원이 재난 지역에 보내졌다."},
+{id:1449,word:"reputation",meaning:"[명] 명성",pos:"n",syn:"image",ant:"disgrace",ex:"The company has an excellent reputation for service.",exKr:"회사는 서비스로 훌륭한 명성을 가지고 있다."},
+{id:1450,word:"measurement",meaning:"[명] 측정",pos:"n",syn:"gauge",ant:"—",ex:"Accurate measurement is essential in science.",exKr:"과학에서 정확한 측정은 필수적이다."},
+{id:1451,word:"originate",meaning:"[동] 유래하다",pos:"v",syn:"begin",ant:"end",ex:"The tradition originates from ancient customs.",exKr:"전통은 고대 관습에서 유래한다."},
+{id:1452,word:"flour",meaning:"[명] 밀가루",pos:"n",syn:"powder",ant:"—",ex:"Add two cups of flour to the mixing bowl.",exKr:"믹싱 볼에 밀가루 두 컵을 넣으세요."},
+{id:1453,word:"manipulate",meaning:"[동] 조작하다, 잘 다루다",pos:"v",syn:"control",ant:"—",ex:"The data had been manipulated to show false results.",exKr:"데이터가 거짓 결과를 보여주기 위해 조작되었다."},
+{id:1454,word:"experiment",meaning:"[명/동] 실험, 실험하다",pos:"n/v",syn:"test",ant:"—",ex:"The students conducted an experiment in the lab.",exKr:"학생들이 실험실에서 실험을 실시했다."},
+{id:1455,word:"patriot",meaning:"[명] 애국자",pos:"n",syn:"nationalist",ant:"traitor",ex:"He was remembered as a great patriot.",exKr:"그는 훌륭한 애국자로 기억되었다."},
+{id:1456,word:"interchange",meaning:"[동] 교환하다",pos:"v",syn:"exchange",ant:"—",ex:"The two teams interchanged players during training.",exKr:"두 팀은 훈련 중 선수들을 교환했다."},
+{id:1457,word:"intuitive",meaning:"[형] 직감에 의한, 직관력 있는",pos:"adj",syn:"instinctive",ant:"rational",ex:"The interface is very intuitive and easy to use.",exKr:"인터페이스가 매우 직관적이고 사용하기 쉽다."},
+{id:1458,word:"garment",meaning:"[명] 의류",pos:"n",syn:"clothing",ant:"—",ex:"The garment factory produces thousands of items daily.",exKr:"의류 공장이 매일 수천 개의 제품을 생산한다."},
+{id:1459,word:"spontaneous",meaning:"[형] 자발적인, 즉흥적인",pos:"adj",syn:"impulsive",ant:"planned",ex:"The party was completely spontaneous and fun.",exKr:"파티는 완전히 즉흥적이고 재미있었다."},
+{id:1460,word:"vertical",meaning:"[형/명] 수직의, 수직선",pos:"adj/n",syn:"upright",ant:"horizontal",ex:"The wall was perfectly vertical.",exKr:"벽이 완벽하게 수직이었다."},
+{id:1461,word:"testify",meaning:"[동] 증언하다, 증명하다",pos:"v",syn:"confirm",ant:"deny",ex:"She testified in court about what she had seen.",exKr:"그녀는 자신이 본 것에 대해 법정에서 증언했다."},
+{id:1462,word:"mentor",meaning:"[명] 조언자",pos:"n",syn:"guide",ant:"student",ex:"He credits his mentor for his success.",exKr:"그는 자신의 성공을 멘토 덕분으로 돌린다."},
+{id:1463,word:"vivid",meaning:"[형] 생생한, 선명한",pos:"adj",syn:"bright",ant:"dull",ex:"She has vivid memories of her childhood.",exKr:"그녀는 어린 시절의 생생한 기억을 가지고 있다."},
+{id:1464,word:"pasture",meaning:"[명] 초원",pos:"n",syn:"meadow",ant:"desert",ex:"The cows grazed peacefully in the green pasture.",exKr:"소들이 초록 초원에서 평화롭게 풀을 뜯었다."},
+{id:1465,word:"crust",meaning:"[명] 껍질, 딱딱한 표면",pos:"n",syn:"surface",ant:"interior",ex:"She loves eating the crust of fresh bread.",exKr:"그녀는 신선한 빵의 껍질 부분을 좋아한다."},
+{id:1466,word:"comprehend",meaning:"[동] 이해하다, 파악하다",pos:"v",syn:"understand",ant:"misunderstand",ex:"She could not comprehend the complex instructions.",exKr:"그녀는 복잡한 지침을 이해할 수 없었다."},
+{id:1467,word:"plunge",meaning:"[동] 뛰어들다, 급락하다",pos:"v",syn:"dive",ant:"rise",ex:"Stock prices plunged after the announcement.",exKr:"발표 후 주가가 급락했다."},
+{id:1468,word:"nasty",meaning:"[형] 더러운, 비열한",pos:"adj",syn:"unpleasant",ant:"pleasant",ex:"The nasty weather ruined the outdoor event.",exKr:"끔찍한 날씨가 야외 행사를 망쳤다."},
+{id:1469,word:"appreciate",meaning:"[동] 진가를 알아보다, 감상하다",pos:"v",syn:"value",ant:"disregard",ex:"She truly appreciates all the help she receives.",exKr:"그녀는 받는 모든 도움에 진심으로 감사한다."},
+{id:1470,word:"emigrate",meaning:"[동] 이민을 가다",pos:"v",syn:"move abroad",ant:"stay",ex:"He emigrated to Australia for a better life.",exKr:"그는 더 나은 삶을 위해 호주로 이민을 갔다."},
+{id:1471,word:"deed",meaning:"[명] 행동, 공적",pos:"n",syn:"action",ant:"—",ex:"Her kind deeds were remembered by the community.",exKr:"그녀의 친절한 행동이 지역 사회에서 기억되었다."},
+{id:1472,word:"skinny",meaning:"[형] 깡마른, 몸에 딱 붙는",pos:"adj",syn:"thin",ant:"fat",ex:"She wore skinny jeans and a casual top.",exKr:"그녀는 스키니 청바지와 캐주얼 상의를 입었다."},
+{id:1473,word:"grill",meaning:"[명/동] 그릴, 그릴에 굽다",pos:"n/v",syn:"barbecue",ant:"—",ex:"They grilled steaks on the barbecue outside.",exKr:"그들은 밖에서 바베큐에 스테이크를 구웠다."},
+{id:1474,word:"canal",meaning:"[명] 운하, 수로",pos:"n",syn:"waterway",ant:"—",ex:"The Panama Canal connects two oceans.",exKr:"파나마 운하는 두 개의 바다를 연결한다."},
+{id:1475,word:"curse",meaning:"[명] 저주",pos:"n",syn:"spell",ant:"blessing",ex:"She put a curse on the land, according to the legend.",exKr:"전설에 따르면 그녀는 그 땅에 저주를 내렸다."},
+{id:1476,word:"adverse",meaning:"[형] 불리한, 반대의",pos:"adj",syn:"unfavorable",ant:"beneficial",ex:"Adverse weather delayed the flight by two hours.",exKr:"불리한 날씨가 항공편을 2시간 지연시켰다."},
+{id:1477,word:"censorship",meaning:"[명] 검열관",pos:"n",syn:"restriction",ant:"freedom",ex:"Censorship limits freedom of speech.",exKr:"검열은 언론의 자유를 제한한다."},
+{id:1478,word:"forehead",meaning:"[명] 이마",pos:"n",syn:"brow",ant:"—",ex:"She wiped the sweat from her forehead.",exKr:"그녀는 이마에서 땀을 닦았다."},
+{id:1479,word:"appetite",meaning:"[명] 식욕, 욕망",pos:"n",syn:"hunger",ant:"fullness",ex:"She lost her appetite when she heard the bad news.",exKr:"그녀는 나쁜 소식을 듣고 식욕을 잃었다."},
+{id:1480,word:"flaw",meaning:"[명] 결함, 결점",pos:"n",syn:"defect",ant:"perfection",ex:"The only flaw in the plan was the tight budget.",exKr:"계획의 유일한 결점은 빠듯한 예산이었다."},
+{id:1481,word:"outgoing",meaning:"[형] 외향적인, 사교적인",pos:"adj",syn:"sociable",ant:"introverted",ex:"Her outgoing personality made her popular.",exKr:"그녀의 외향적인 성격이 그녀를 인기 있게 만들었다."},
+{id:1482,word:"verbal",meaning:"[형] 말의, 구두의",pos:"adj",syn:"spoken",ant:"written",ex:"The agreement was only verbal, not written.",exKr:"합의는 서면이 아닌 구두로만 이루어졌다."},
+{id:1483,word:"liberate",meaning:"[동] 해방시키다",pos:"v",syn:"free",ant:"oppress",ex:"The soldiers liberated the prisoners of war.",exKr:"군인들이 전쟁 포로들을 해방시켰다."},
+{id:1484,word:"segregation",meaning:"[명] 인종 차별, 분리",pos:"n",syn:"separation",ant:"integration",ex:"Racial segregation was abolished decades ago.",exKr:"인종 차별은 수십 년 전에 폐지되었다."},
+{id:1485,word:"advance",meaning:"[동/명] 전진하다, 발전, 전진",pos:"v/n",syn:"progress",ant:"retreat",ex:"Technology has advanced rapidly in recent years.",exKr:"기술이 최근 몇 년간 빠르게 발전했다."},
+{id:1486,word:"contemplate",meaning:"[동] 숙고하다, 고려하다",pos:"v",syn:"consider",ant:"ignore",ex:"She contemplated her options before deciding.",exKr:"그녀는 결정하기 전에 선택지들을 숙고했다."},
+{id:1487,word:"underlying",meaning:"[형] 기초를 이루는, 근본적인",pos:"adj",syn:"fundamental",ant:"surface",ex:"The underlying cause of the problem was poor communication.",exKr:"문제의 근본 원인은 빈약한 의사소통이었다."},
+{id:1488,word:"academic",meaning:"[형] 학문적인, 학구적인",pos:"adj",syn:"scholarly",ant:"practical",ex:"She achieved excellent academic results.",exKr:"그녀는 뛰어난 학업 성과를 달성했다."},
+{id:1489,word:"stem",meaning:"[명/동] 줄기, 생기다",pos:"n/v",syn:"grow from",ant:"—",ex:"The problem stems from a lack of planning.",exKr:"문제는 계획 부족에서 비롯된다."},
+{id:1490,word:"irrigation",meaning:"[명] 관개",pos:"n",syn:"watering",ant:"drought",ex:"Irrigation systems help farmers grow crops in dry areas.",exKr:"관개 시스템은 건조한 지역에서 농부들이 농작물을 기르도록 돕는다."},
+{id:1491,word:"consecutive",meaning:"[형] 연이은, 연속적인",pos:"adj",syn:"successive",ant:"alternating",ex:"The team won five consecutive games.",exKr:"팀은 5연속 경기에서 승리했다."},
+{id:1492,word:"superficial",meaning:"[형] 표면상의, 피상적인",pos:"adj",syn:"shallow",ant:"deep",ex:"Her understanding of the topic was superficial.",exKr:"그 주제에 대한 그녀의 이해는 피상적이었다."},
+{id:1493,word:"refuge",meaning:"[명] 피난처, 보호구역",pos:"n",syn:"shelter",ant:"danger",ex:"The hikers found refuge in a small cave.",exKr:"하이커들은 작은 동굴에서 피난처를 찾았다."},
+{id:1494,word:"swear",meaning:"[동] 맹세하다, 욕을 하다",pos:"v",syn:"vow",ant:"deny",ex:"He swore to tell the truth in court.",exKr:"그는 법정에서 진실을 말하겠다고 맹세했다."},
+{id:1495,word:"allergy",meaning:"[명] 알레르기",pos:"n",syn:"sensitivity",ant:"immunity",ex:"She has a serious allergy to peanuts.",exKr:"그녀는 땅콩에 심각한 알레르기가 있다."},
+{id:1496,word:"norm",meaning:"[명] 표준, 규범",pos:"n",syn:"standard",ant:"exception",ex:"Working from home has become the norm.",exKr:"재택근무가 표준이 되었다."},
+{id:1497,word:"endeavor",meaning:"[동/명] 노력하다, 노력",pos:"v/n",syn:"try",ant:"give up",ex:"She endeavored to improve her skills daily.",exKr:"그녀는 매일 자신의 기술을 향상시키기 위해 노력했다."},
+{id:1498,word:"erect",meaning:"[형/동] 똑바로 선, 세우다",pos:"adj/v",syn:"upright",ant:"crooked",ex:"They erected a statue in the town square.",exKr:"그들은 마을 광장에 조각상을 세웠다."},
+{id:1499,word:"feminine",meaning:"[형] 여성의, 여성스러운",pos:"adj",syn:"womanly",ant:"masculine",ex:"The design had soft and feminine features.",exKr:"디자인은 부드럽고 여성스러운 특징을 가지고 있었다."},
+{id:1500,word:"drowsy",meaning:"[형] 졸리는",pos:"adj",syn:"sleepy",ant:"alert",ex:"She felt drowsy after the long drive.",exKr:"긴 운전 후 그녀는 졸렸다."}
+
+];
+
+const CARDS=[];
+WORDS.forEach(w=>{CARDS.push({cid:`${w.id}_en`,dir:'en',word:w});CARDS.push({cid:`${w.id}_kr`,dir:'kr',word:w});});
+
+let weights={};
+CARDS.forEach(c=>weights[c.cid]=1);
+let current=null,flipped=false,showPanel=false,started=false;
+let stats={total:0,correct:0,wrong:0};
+let wrongCids=new Set(),seenCids=new Set();
+
+function pick(){const total=CARDS.reduce((s,c)=>s+(weights[c.cid]||1),0);let r=Math.random()*total;for(const c of CARDS){r-=(weights[c.cid]||1);if(r<=0)return c;}return CARDS[CARDS.length-1];}
+function goNext(){current=pick();flipped=false;render();}
+function doFlip(){if(flipped||!current)return;flipped=true;seenCids.add(current.cid);render();}
+function answer(knew){if(!current)return;if(knew){weights[current.cid]=Math.max(1,(weights[current.cid]||1)-1);}else{weights[current.cid]=Math.min(8,(weights[current.cid]||1)+3);wrongCids.add(current.cid);}stats.total++;if(knew)stats.correct++;else stats.wrong++;goNext();}
+function togglePanel(){showPanel=!showPanel;render();}
+
+function render(){
+  const app=document.getElementById('app');
+  if(!started){
+    app.innerHTML=`<div class="start-wrap">
+  <div class="start-logo">📘</div>
+  <h1 class="start-title">영단어 1001~1500 암기</h1>
+  <p class="start-sub">총 <b>1000장</b> (500단어 × 영→한 + 한→영) · 간격 반복</p>
+  <div class="info-box">
+    <div class="info-title">사용 방법</div>
+    <div class="info-row"><span class="info-icon">🇺🇸</span><span><b>영→한</b> : 영어 단어 보고 한국어 뜻 맞추기</span></div>
+    <div class="info-row"><span class="info-icon">🇰🇷</span><span><b>한→영</b> : 한국어 뜻 보고 영어 단어 맞추기</span></div>
+    <div class="info-row"><span class="info-icon">🃏</span><span>카드 클릭 / <b>Space</b> → 정답 확인</span></div>
+    <div class="info-row"><span class="info-icon">❌</span><span><b>모르겠어요</b> / ← 키 → 가중치 3배 증가</span></div>
+    <div class="info-row"><span class="info-icon">✅</span><span><b>알아요</b> / → 키 → 가중치 감소</span></div>
+  </div>
+  <button class="start-btn" onclick="startApp()">학습 시작 🚀</button>
+</div>`;return;}
+
+  const w=current?current.word:null;
+  const dir=current?current.dir:null;
+  const acc=stats.total>0?Math.round(stats.correct/stats.total*100):0;
+  const isHard=current&&(weights[current.cid]||1)>=4;
+  const isNew=current&&!seenCids.has(current.cid);
+  const frontText=dir==='en'?w.word:w.meaning;
+  const frontLabel=dir==='en'?'🇺🇸 영어 → 한국어':'🇰🇷 한국어 → 영어';
+  const fLen=frontText?frontText.length:0;
+  const wClass=fLen>22?"long":fLen>14?"medium":"";
+  const wrongCards=CARDS.filter(c=>wrongCids.has(c.cid));
+  const progPct=Math.round(seenCids.size/CARDS.length*100);
+
+  let cardHtml='';
+  if(!flipped){
+    cardHtml=`<div class="card-front" onclick="doFlip()">
+  <div class="dir-label">${frontLabel}</div>
+  <div class="card-word ${wClass}">${frontText||''}</div>
+  <div class="card-hint">👆 클릭 또는 <kbd>Space</kbd> 로 정답 확인</div>
+</div>
+<button class="flip-btn" onclick="doFlip()">정답 확인하기 👁</button>
+<div class="kbd-hint"><span>Space</span> 뒤집기</div>`;
+  }else{
+    cardHtml=`<div class="card-back">
+  <div class="back-dir">${dir==='en'?'🇺🇸 영어 → 한국어':'🇰🇷 한국어 → 영어'}</div>
+  <div class="back-word">${w.word}</div>
+  <div class="back-meaning">${w.meaning}</div>
+  <div class="syn-ant">
+    <div class="sa-box syn"><div class="sa-lbl syn">유의어 (Synonym)</div><div class="sa-val syn">${w.syn}</div></div>
+    <div class="sa-box ant"><div class="sa-lbl ant">반의어 (Antonym)</div><div class="sa-val ant">${w.ant}</div></div>
+  </div>
+  <div class="ex-box">
+    <div class="ex-lbl">📝 예문</div>
+    <div class="ex-en">"${w.ex}"</div>
+    <div class="ex-kr">${w.exKr}</div>
+  </div>
+</div>
+<div class="btn-row">
+  <button class="ans-btn btn-no" onclick="answer(false)">❌ 모르겠어요</button>
+  <button class="ans-btn btn-yes" onclick="answer(true)">✅ 알아요</button>
+</div>
+<div class="kbd-hint"><span>←</span> 모르겠어요 &nbsp;|&nbsp; <span>→</span> 알아요</div>`;}
+
+  app.innerHTML=`<div class="main">
+  <div class="header">
+    <div class="stats">
+      <div class="stat"><div class="stat-lbl">총</div><div class="stat-val" style="color:#475569">${stats.total}</div></div>
+      <div class="stat"><div class="stat-lbl">정답</div><div class="stat-val" style="color:#16a34a">${stats.correct}</div></div>
+      <div class="stat"><div class="stat-lbl">오답</div><div class="stat-val" style="color:#dc2626">${stats.wrong}</div></div>
+      <div class="stat"><div class="stat-lbl">정확도</div><div class="stat-val" style="color:#0284c7">${acc}%</div></div>
+    </div>
+    <button class="wrong-btn ${wrongCids.size===0?'empty':''}" onclick="togglePanel()">❌ 오답 ${wrongCids.size}개</button>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-bg"><div class="prog-fill" style="width:${progPct}%"></div></div>
+    <div class="prog-txt">${seenCids.size} / ${CARDS.length}장 확인 (${progPct}%)</div>
+  </div>
+  <div class="card-area">
+    <div class="badges">
+      ${current?`<span class="badge badge-pos">${w.pos}</span>`:''}
+      ${isHard?`<span class="badge badge-hard">🔥 집중 ×${weights[current.cid]}</span>`:''}
+      ${isNew&&!flipped?`<span class="badge badge-new">✨ NEW</span>`:''}
+    </div>
+    ${cardHtml}
+  </div>
+</div>
+<div class="panel ${showPanel?'open':''}">
+  <div class="panel-hdr">
+    <div class="panel-title">❌ 오답 카드 (${wrongCards.length})</div>
+    <button class="panel-close" onclick="togglePanel()">×</button>
+  </div>
+  ${wrongCards.length===0?`<div class="empty-msg">아직 틀린 카드가 없어요! 👏<br><br>계속 열심히 해보세요!</div>`:wrongCards.map(c=>`<div class="w-item"><div class="w-word">${c.dir==='en'?'🇺🇸':' 🇰🇷'} ${c.dir==='en'?c.word.word:c.word.meaning}</div><div class="w-meaning">${c.dir==='en'?c.word.meaning:c.word.word}</div><div class="w-weight">가중치 ×${weights[c.cid]}</div></div>`).join('')}
+</div>`;}
+
+window.startApp=function(){started=true;goNext();}
+window.doFlip=doFlip;
+window.answer=answer;
+window.togglePanel=togglePanel;
+document.addEventListener('keydown',e=>{if(!started)return;if(e.key===' '&&!flipped){e.preventDefault();doFlip();}if(e.key==='ArrowRight'&&flipped)answer(true);if(e.key==='ArrowLeft'&&flipped)answer(false);});
+render();
+</script>
+</body>
+</html>
